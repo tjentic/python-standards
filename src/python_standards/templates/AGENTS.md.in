@@ -1,0 +1,14 @@
+# __NAME__
+
+__DESCRIPTION__
+Use Python __PYTHON__ and uv for this package. The import name is `__PACKAGE__`.
+
+Run `uv sync` once and commit `uv.lock` with the new project. Use these checks for later changes.
+
+```sh
+uv sync --locked
+uv run --locked ruff format --check
+uv run --locked ruff check
+uv run --locked mypy
+uv run --locked pytest
+```
