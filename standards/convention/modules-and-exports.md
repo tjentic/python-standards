@@ -1,7 +1,7 @@
-# Python modules
+# Python modules and exports
 
-Owns how our code is divided into named modules and packages and what each exposes. [project structure](structure.md)
-owns distribution roots and source/test folders; [build and tooling](build.md) owns building and delivering packages.
+Owns how our code is divided into named modules and packages and what each exposes. [project structure](project-layout.md)
+owns distribution roots and source/test folders; [build and tooling](toolchain.md) owns building and delivering packages.
 
 ## Baseline
 
@@ -62,8 +62,8 @@ __all__ = ["prepend"]
 from acme_cli.paths import prepend
 ```
 
-This example uses regular packages. [modules](modules.md) decides whether independent distributions need a
-shared import namespace; [project structure](structure.md) defines that source layout and [build and tooling](build.md) owns its backend
+This example uses regular packages. [modules](modules-and-exports.md) decides whether independent distributions need a
+shared import namespace; [project structure](project-layout.md) defines that source layout and [build and tooling](toolchain.md) owns its backend
 configuration and delivery. Shared namespaces are not required merely to add nested capabilities.
 References: [Python modules and packages](https://docs.python.org/3/tutorial/modules.html),
 [PEP 8 interfaces](https://peps.python.org/pep-0008/#public-and-internal-interfaces),

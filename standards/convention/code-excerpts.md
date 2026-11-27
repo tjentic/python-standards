@@ -1,4 +1,4 @@
-# Explaining Python code
+# Python code excerpts
 
 Owns how Python is quoted in an explanation.
 

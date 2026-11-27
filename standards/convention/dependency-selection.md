@@ -1,4 +1,4 @@
-# Python libraries
+# Python dependency selection
 
 Owns when to take a dependency and which libraries are chosen. It is
 not a catalogue: a library appears here only once Tommy standardises on it.
@@ -7,24 +7,24 @@ not a catalogue: a library appears here only once Tommy standardises on it.
 
 - The standard library comes first; a dependency must add something it cannot do adequately. Why: every
   dependency is code to update, audit and lock. Source: *Effective Python*. [bootstrap default]
-- The baseline tooling is uv, ruff, mypy and pytest, all in the `dev` group; [build and tooling](build.md) owns how they run.
+- The baseline tooling is uv, ruff, mypy and pytest, all in the `dev` group; [build and tooling](toolchain.md) owns how they run.
   [bootstrap default]
 - Framework and domain libraries (web, HTTP clients, databases, browser automation, data and ML) are chosen per
-  project. One becomes a standard only through [recording a decision](../README.md#recording-a-decision); a choice specific to one framework belongs with that framework.
+  project. One becomes a standard only through [recording a decision](../instruction/adopting-conventions.md); a choice specific to one framework belongs with that framework.
 
 ## House
 
 - Assess maintenance before adopting a dependency. Prefer type information (`py.typed` or a stub package).
   An untyped dependency needs a recorded reason and a narrow typed boundary; keep strict mypy elsewhere and
-  test data conversion and relevant failure paths. [style](style.md) owns `Any`, casts and specific ignores.
+  test data conversion and relevant failure paths. [style](code-style.md) owns `Any`, casts and specific ignores.
   Why: useful implementations can lack typing without justifying untyped application code. [house]
 - Consume an external implementation as a managed package dependency. Prefer a suitable published release;
-  when unreleased code is needed, pin the Git source to a full immutable commit. [build and tooling](build.md) owns uv,
+  when unreleased code is needed, pin the Git source to a full immutable commit. [build and tooling](toolchain.md) owns uv,
   declarations and the lockfile. Fork when upstream changes are necessary; copying or nesting a repository,
   or using a submodule, needs a concrete reason beyond consuming the package.
   Why: keep upstream code separately maintained and dependency resolution reproducible. [house]
 - Keep external data and exceptions behind a narrow application boundary that exposes the types and errors
-  its callers need. Add only the translation the application uses. [modules](modules.md) owns module naming:
+  its callers need. Add only the translation the application uses. [modules](modules-and-exports.md) owns module naming:
   `client.py` can own external calls, `auth.py` session handling, and `source.py` collection policy when those
   responsibilities exist; these filenames are examples, not a mandatory layout.
   Why: replace or upgrade the dependency without spreading its contracts through application logic. [house]

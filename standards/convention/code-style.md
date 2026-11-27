@@ -1,4 +1,4 @@
-# Python style
+# Python code style
 
 Owns syntax and idioms, naming, annotation style, formatting and lint policy. [imports](imports.md) owns imports.
 
@@ -8,13 +8,13 @@ Owns syntax and idioms, naming, annotation style, formatting and lint policy. [i
 
 - `ruff format` with its defaults (88 columns, double quotes) is the only layout rule; never hand-format.
   Source: ruff formatter docs. [ecosystem]
-- The ruff rule set [build and tooling](build.md) configures is the lint policy. A suppression names its rule
+- The ruff rule set [build and tooling](toolchain.md) configures is the lint policy. A suppression names its rule
   (`# noqa: B008`), never a bare `# noqa`. Enforced by Ruff `PGH004`. Source: ruff docs. [bootstrap default]
 
 ### Naming
 
 - PEP 8 names: `snake_case` functions, variables and modules; `PascalCase` classes with acronyms capitalised
-  (`HTTPClient`); `UPPER_CASE` module constants. [modules](modules.md) owns public/internal visibility.
+  (`HTTPClient`); `UPPER_CASE` module constants. [modules](modules-and-exports.md) owns public/internal visibility.
   Enforced by ruff `N`. Source: PEP 8. [ecosystem]
 - Names do not shadow builtins (`id`, `type`, `list`, `input`). Enforced by ruff `A`. Source: PEP 8. [ecosystem]
 

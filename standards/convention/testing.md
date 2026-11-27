@@ -23,12 +23,12 @@ Owns test layout, naming, fixtures, isolation and the pytest configuration. It a
   be passed in. Source: unittest.mock docs, "Where to patch". [bootstrap default]
 - pytest runs strict (`strict = true`: unknown markers, config keys and passing xfails fail) and turns warnings
   into errors. Source: pytest configuration docs. [bootstrap default]
-- Test code is formatted, linted and type-checked like production code; [build and tooling](build.md)'s gate covers `tests/`.
+- Test code is formatted, linted and type-checked like production code; [build and tooling](toolchain.md)'s gate covers `tests/`.
   [bootstrap default]
 
 ## House
 
-- In a script repository ([project structure](structure.md)), tests stay in the test directories its layout already uses
+- In a script repository ([project structure](project-layout.md)), tests stay in the test directories its layout already uses
   instead of a top-level `tests/`; every other testing rule applies. Tommy, 2026-10-18. [house]
 
 ```python

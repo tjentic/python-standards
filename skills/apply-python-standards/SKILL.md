@@ -5,11 +5,13 @@ description: Apply the project's selected Python engineering conventions when im
 
 # Apply the Python standards
 
-Read the topics that cover the change. The labels in the guides distinguish Python practice, adopted baseline choices and Tommy's recorded house rules. Respect the target project's own scope and explicit exceptions.
+Select the conventions relevant to the change under `standards/convention/` in this package. Respect the project's own scope and explicit exceptions.
 
-- For a changed import or public API, trace which distribution owns it and what the installed caller imports. [Imports](../../standards/imports.md) · [Modules](../../standards/modules.md)
-- For a package, project layout or dependency, inspect the consuming interpreter, metadata and lockfile. [Project structure](../../standards/structure.md) · [Build](../../standards/build.md) · [Libraries](../../standards/libraries.md)
-- For a modelling decision, identify where the invariant or behavior belongs and how callers select it. [Domain design](../../standards/domain-design.md) · [Enums](../../standards/enums.md) · [Dispatch](../../standards/dispatch.md)
-- For implementation and review, check typing, failure behavior and the tests that establish it. [Style](../../standards/style.md) · [Errors](../../standards/errors.md) · [Testing](../../standards/testing.md) · [Explaining Python](../../standards/explanation.md)
+- For an import or public API change, trace which distribution owns the module and which installed names its callers consume. [Imports](../../standards/convention/imports.md) · [Modules and exports](../../standards/convention/modules-and-exports.md)
+- For a layout, dependency or packaging change, check the consuming interpreter, build metadata and lockfile. [Project layout](../../standards/convention/project-layout.md) · [Dependency selection](../../standards/convention/dependency-selection.md) · [Toolchain](../../standards/convention/toolchain.md)
+- For modeling or dispatch, identify where the invariant belongs and how callers select behavior. [Domain design](../../standards/convention/domain-design.md) · [Enums](../../standards/convention/enums.md) · [Dispatch](../../standards/convention/dispatch.md)
+- For implementation and review, check types, failures and the tests that establish the intended behavior. When showing source in a review, quote the relevant lines. [Code style](../../standards/convention/code-style.md) · [Error handling](../../standards/convention/error-handling.md) · [Testing](../../standards/convention/testing.md) · [Code excerpts](../../standards/convention/code-excerpts.md)
 
-When the checker is available, run `check-python-standards --root .` from the target checkout and use each reported path and rule ID to inspect the source. Use the project's own Ruff, mypy and pytest commands for the rest of the checks. If the recorded standards leave a decision open, make that clear in the review.
+When the checker is installed, run `check-python-standards --root .` in the project under review. Use its reported path and rule ID to inspect the code. Use the project's own Ruff, mypy and pytest commands for its other checks. [Checker usage](../../standards/tool/check-python-standards.md)
+
+If the conventions leave a decision open, identify it as such. Proposals to change a shared rule follow the maintainer's adoption process. [Adopting conventions](../../standards/instruction/adopting-conventions.md)

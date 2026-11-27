@@ -1,7 +1,7 @@
 # Python imports
 
-Owns how callers consume Python modules and packages. [modules](modules.md) owns namespace and API design;
-[libraries](libraries.md) owns dependency selection; [build and tooling](build.md) owns declarations and runtime delivery.
+Owns how callers consume Python modules and packages. [modules](modules-and-exports.md) owns namespace and API design;
+[libraries](dependency-selection.md) owns dependency selection; [build and tooling](toolchain.md) owns declarations and runtime delivery.
 
 ## Baseline
 
@@ -25,8 +25,8 @@ Owns how callers consume Python modules and packages. [modules](modules.md) owns
 
 ## House
 
-- A cross-repository import consumes an installed dependency, following [libraries](libraries.md) and
-  [build and tooling](build.md). Diagnose a missing import in the interpreter that actually runs the entry point:
+- A cross-repository import consumes an installed dependency, following [libraries](dependency-selection.md) and
+  [build and tooling](toolchain.md). Diagnose a missing import in the interpreter that actually runs the entry point:
   check the declared distribution, resolved dependency and delivered package. Do not compensate by
   finding a sibling checkout, adding that checkout to `sys.path`/`PYTHONPATH`, or loading its source
   through `spec_from_file_location`. A documented host adapter can establish its shipped bundle's

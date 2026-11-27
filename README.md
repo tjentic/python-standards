@@ -1,60 +1,44 @@
 # Python standards
 
-Python engineering conventions, a source checker and a project template. Use the checker on an existing repository or start a new package with the template. The tools run from a normal terminal or CI and the written standards are available to developers and agents.
+Use these conventions when writing or reviewing Python, run the source checker on an existing project, or start a new package with the project generator. A project can adopt this package independently of its coding agent.
 
-## Use the tools
+## Using the conventions
 
-From this checkout, install the tools into an isolated environment with uv.
+The directory directly below `standards/` gives each entry its kind. A reviewer can find the review criteria in any selected standards checkout with the same glob, `standards/convention/*.md`. Choose the entries that apply to the change. [Python conventions](standards/convention/)
+
+| Entry | Use it for |
+| --- | --- |
+| [Code style](standards/convention/code-style.md) | Naming, annotations, formatting and idioms |
+| [Code excerpts](standards/convention/code-excerpts.md) | Quoting Python in a written explanation |
+| [Dependency selection](standards/convention/dependency-selection.md) | Deciding whether to add a library and how to consume it |
+| [Dispatch](standards/convention/dispatch.md) | Selecting an implementation by key or type |
+| [Domain design](standards/convention/domain-design.md) | Records, values, invariants and behavior |
+| [Enums](standards/convention/enums.md) | Closed choices and the data carried by each member |
+| [Error handling](standards/convention/error-handling.md) | Exception types, propagation and cleanup |
+| [Imports](standards/convention/imports.md) | Consuming a package's public API |
+| [Modules and exports](standards/convention/modules-and-exports.md) | Module boundaries, import namespaces and public names |
+| [Project layout](standards/convention/project-layout.md) | Distribution roots, workspaces and executable entry points |
+| [Testing](standards/convention/testing.md) | Test layout, fixtures, naming and isolation |
+| [Toolchain](standards/convention/toolchain.md) | Python versions, build metadata, dependencies and CI checks |
+
+Claude Code and Codex can use the same optional `apply-python-standards` skill to navigate the conventions and the checker. [Agent entry point](skills/apply-python-standards/SKILL.md)
+
+## Terminal tools
+
+Install the commands from this checkout with uv.
 
 ```sh
 uv tool install .
 ```
 
-From the project you want to check, run:
-
-```sh
-check-python-standards --root .
-check-python-standards --root . src/example/parsing.py
-```
-
-An explicit path filters the reported diagnostics and retains whole-project analysis for import cycles. A clean check exits with 0, violations with 1, and an operational error with 2. Run Ruff and mypy alongside the source checker. An existing issue can be baselined with an exact relative path, rule and reason. A full check reports a stale exception.
-
-```toml
-[[tool.python-standards.exceptions]]
-path = "legacy/reader.py"
-rule = "PY009"
-reason = "The currently deployed host imports this script for registration."
-```
-
-From a directory where you want to create a new project:
-
-```sh
-new-python-project --destination . --name demo-tool --python 3.12 --dry-run
-new-python-project --destination . --name demo-tool --python 3.12
-cd demo-tool
-uv sync
-```
-
-Commit the new project's lockfile. Its template includes a typed `src/` package, tests and CI. The generated project owns those files.
-
-## Scope
-
-Choose a topic directly. These conventions are shared across Python projects. Framework-specific layouts and libraries belong with the projects or packages that use them.
-
-| Working on | Read |
+| Command | Use it for |
 | --- | --- |
-| Packaging, versions and dependency choices | [Build](standards/build.md) · [Libraries](standards/libraries.md) |
-| File layout and public APIs | [Project structure](standards/structure.md) · [Modules](standards/modules.md) · [Imports](standards/imports.md) |
-| Modelling and behavior | [Domain design](standards/domain-design.md) · [Enums](standards/enums.md) · [Dispatch](standards/dispatch.md) |
-| Writing, testing and explaining code | [Style](standards/style.md) · [Errors](standards/errors.md) · [Testing](standards/testing.md) · [Explanations](standards/explanation.md) |
+| [check-python-standards](standards/tool/check-python-standards.md) | Check an existing project and report source or layout findings. |
+| [new-python-project](standards/tool/new-python-project.md) | Preview or create a typed Python package with tests and CI. |
 
-Claude Code and Codex can use this repository as an optional plugin. Its single skill links both agents to these same guides. The Python commands can be installed independently. [Agent entry point](skills/apply-python-standards/SKILL.md)
+## Contributing and learning
 
-## Recording a decision
-
-The guides distinguish established Python practice (`ecosystem`), an adopted choice among reasonable alternatives (`bootstrap default`), and Tommy's project-tested decisions (`house`). Tommy adopted the baseline on 17 October 2026. When proposing a new convention, describe the recurring problem, the alternatives and the evidence. Record an agreed house rule in the topic it affects, with the rationale and source. Where a check can enforce it reliably, add a diagnostic and an example.
-
-Edit the relevant guide to change a rule. Update the checker when the rule has a diagnostic, or the project template when it changes the files a new project should receive. [Checker](src/python_standards/checker.py) · [Project template](src/python_standards/templates/pyproject.toml.in)
+Maintainers use the [adopting conventions instruction](standards/instruction/adopting-conventions.md) to evaluate proposed house rules. For a sequence of Python topics and practical examples, follow the [learning path](standards/guide/learning-path.md).
 
 ## Development checks
 
