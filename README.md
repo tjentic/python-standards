@@ -23,6 +23,8 @@ The directory directly below `standards/` gives each entry its kind. A reviewer 
 
 Claude Code and Codex can use the same optional `apply-python-standards` skill to navigate the conventions and the checker. [Agent entry point](skills/apply-python-standards/SKILL.md)
 
+During development the plugin follows commits on `main`. Give it a version and a Git tag when making a release. The Python distribution uses a fixed development version for building the terminal tools.
+
 ## Terminal tools
 
 Install the commands from this checkout with uv.
