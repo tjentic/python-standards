@@ -23,12 +23,14 @@ The directory directly below `standards/` gives each entry its kind. A reviewer 
 
 ### Load the conventions in an agent session
 
-Enable the `python-standards` plugin for the project to load the full Python conventions on startup and resume. The bundled `SessionStart` hooks read the Markdown from the installed package using the packaged launcher and Python 3 on PATH. On Windows, Codex also uses the `pythonw` executable supplied with Python. They send the files in groups that fit the native hook output limit.
+Enable the `python` plugin for the project to load the full Python conventions on startup and resume. The bundled `SessionStart` hooks read the Markdown from the installed package using the packaged launcher and Python 3 on PATH. On Windows, Codex also uses the `pythonw` executable supplied with Python. They send the files in groups that fit the native hook output limit.
 
-- **Claude Code.** Install from your registered marketplace in the intended checkout with `claude plugin install python-standards@MARKETPLACE --scope local`, then open a session.
-- **Codex.** Install from your registered marketplace. For project-only use, set `enabled = false` under `[plugins."python-standards@MARKETPLACE"]` in the user config and `enabled = true` under the same table in the trusted project's `.codex/config.toml`. Review the plugin hooks when prompted or through `/hooks` before starting or resuming a session.
+- **Claude Code.** Install from your registered marketplace in the intended checkout with `claude plugin install python@MARKETPLACE --scope local`, then open a session.
+- **Codex.** Install from your registered marketplace. For project-only use, set `enabled = false` under `[plugins."python@MARKETPLACE"]` in the user config and `enabled = true` under the same table in the trusted project's `.codex/config.toml`. Review the plugin hooks when prompted or through `/hooks` before starting or resuming a session.
 
-Use the existing `apply-python-standards` skill for a guided review. Teams that select individual convention files for checked-in project instructions can continue using their pinned paths. [Agent entry point](skills/apply-python-standards/SKILL.md)
+Use the existing `python:review` skill for a guided review. Teams that select individual convention files for checked-in project instructions can continue using their pinned paths. [Agent entry point](skills/review/SKILL.md)
+
+When upgrading from the previous plugin name, change your marketplace entry and project settings from `python-standards` to `python`, then reinstall from the same repository.
 
 During development the plugin follows commits on `main`. Give it a version and a Git tag when making a release. The Python distribution uses a fixed development version for building the terminal tools.
 

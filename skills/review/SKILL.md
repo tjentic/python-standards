@@ -1,5 +1,5 @@
 ---
-name: apply-python-standards
+name: review
 description: Apply the project's selected Python engineering conventions when implementing or reviewing Python changes, configuring its toolchain, or interpreting a house checker diagnostic.
 ---
 
