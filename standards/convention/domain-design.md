@@ -26,6 +26,11 @@ decisions; none is recorded.
   A function taking an object is the usual alternative to a C# extension method; it is called as
   `operation(value)`. Do not introduce a class containing only static methods to provide a namespace;
   [modules](modules-and-exports.md) owns meaningful module names. Enforced by `PY015`. [house]
+- Keep provider lookups and serialization with the adapter that owns the connection. Pass domain values
+  directly to the operation that uses them. For example, a workflow gives its model-family enum to the
+  session launcher. The adapter resolves the provider's current model ID when it builds the request.
+  If retry needs the exact value, record it from the launch result. During review, trace provider facts
+  to their owning adapter and move duplicate interpretation out of workflows and command handlers. [house]
 - Use `staticmethod` when an operation belongs to an existing class but needs neither its instance nor the
   class itself; use `classmethod` when it needs the class, such as a named constructor. Add a wrapper or
   subclass only for a concrete modelling or behavioural need, not merely to obtain method-call syntax.
