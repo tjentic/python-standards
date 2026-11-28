@@ -1,8 +1,8 @@
 {
-  "name": "python-standards",
-  "description": "Use the selected Python engineering standards to write and review Python projects.",
   "author": {
     "name": "Tommy Seery"
   },
-  "hooks": "./hooks/codex.json"
+  "description": "Use the selected Python engineering standards to write and review Python projects.",
+  "hooks": "./hooks/codex.json",
+  "name": "python"
 }
