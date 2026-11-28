@@ -15,7 +15,7 @@ def test_agent_links_to_every_convention_as_a_sibling() -> None:
     assert root / kind / "domain-design.md" in conventions
     assert {entry.parent for entry in conventions} == {root / kind}
 
-    skill = root / "skills/review/SKILL.md"
+    skill = root / "skills/conventions/SKILL.md"
     targets = re.findall(r"\]\(([^)\s]+)\)", skill.read_text(encoding="utf-8"))
     linked = {(skill.parent / target).resolve() for target in targets}
     assert {
