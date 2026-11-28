@@ -21,7 +21,14 @@ The directory directly below `standards/` gives each entry its kind. A reviewer 
 | [Testing](standards/convention/testing.md) | Test layout, fixtures, naming and isolation |
 | [Toolchain](standards/convention/toolchain.md) | Python versions, build metadata, dependencies and CI checks |
 
-Claude Code and Codex can use the same optional `apply-python-standards` skill to navigate the conventions and the checker. [Agent entry point](skills/apply-python-standards/SKILL.md)
+### Load the conventions in an agent session
+
+Enable the `python-standards` plugin for the project to load the full Python conventions on startup and resume. The bundled `SessionStart` hooks read the Markdown from the installed package using Python 3 on the host's `python` command. They send the files in groups that fit the native hook output limit.
+
+- **Claude Code.** Install from your registered marketplace in the intended checkout with `claude plugin install python-standards@MARKETPLACE --scope local`, then open a session.
+- **Codex.** Install from your registered marketplace. For project-only use, set `enabled = false` under `[plugins."python-standards@MARKETPLACE"]` in the user config and `enabled = true` under the same table in the trusted project's `.codex/config.toml`. Review the plugin hooks when prompted or through `/hooks` before starting or resuming a session.
+
+Use the existing `apply-python-standards` skill for a guided review. Teams that select individual convention files for checked-in project instructions can continue using their pinned paths. [Agent entry point](skills/apply-python-standards/SKILL.md)
 
 During development the plugin follows commits on `main`. Give it a version and a Git tag when making a release. The Python distribution uses a fixed development version for building the terminal tools.
 
