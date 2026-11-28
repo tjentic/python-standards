@@ -42,6 +42,7 @@ def test_scaffold_generates_installable_project(tmp_path: Path) -> None:
         ".gitignore",
         ".python-version",
         ".github/workflows/ci.yml",
+        ".github/workflows/repository-standards.yml",
         ".claude/settings.json",
         ".codex/config.toml",
         "src/river_gauge/__init__.py",
@@ -51,9 +52,13 @@ def test_scaffold_generates_installable_project(tmp_path: Path) -> None:
         "CLAUDE.md",
     }
     metadata = tomllib.loads((project / "pyproject.toml").read_text(encoding="utf-8"))
-    source = Path(__file__).resolve().parents[1]
-    for config in (".claude/settings.json", ".codex/config.toml"):
-        assert (project / config).read_bytes() == (source / config).read_bytes()
+    plugin = "python@tjentic-python"
+    assert json.loads((project / ".claude/settings.json").read_text(encoding="utf-8"))[
+        "enabledPlugins"
+    ] == {plugin: True}
+    assert tomllib.loads((project / ".codex/config.toml").read_text(encoding="utf-8"))[
+        "plugins"
+    ] == {plugin: {"enabled": True}}
     assert metadata["project"] == {
         "name": "river-gauge",
         "version": "0.1.0",
