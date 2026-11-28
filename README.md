@@ -25,8 +25,19 @@ The directory directly below `standards/` gives each entry its kind. A reviewer 
 
 Enable the `python` plugin for the project to load the full Python conventions on startup and resume. The bundled `SessionStart` hooks read the Markdown from the installed package using Python 3 on the host's `python` command. They send the files in groups that fit the native hook output limit.
 
-- **Claude Code.** Install from your registered marketplace in the intended checkout with `claude plugin install python@MARKETPLACE --scope local`, then open a session.
-- **Codex.** Install from your registered marketplace. For project-only use, set `enabled = false` under `[plugins."python@MARKETPLACE"]` in the user config and `enabled = true` under the same table in the trusted project's `.codex/config.toml`. Review the plugin hooks when prompted or through `/hooks` before starting or resuming a session.
+This repository and projects created by `new-python-project` select
+`python@tjentic-python` in the native project settings. For an existing project,
+merge the plugin and marketplace entries into the corresponding files.
+[Claude project settings](.claude/settings.json) · [Codex project settings](.codex/config.toml)
+
+- **Claude Code.** Open the trusted checkout and accept the project plugin
+  installation prompt. For manual setup, run `claude plugin marketplace add tjentic/python-standards`,
+  then `claude plugin install python@tjentic-python --scope project` in the checkout.
+- **Codex.** Register the marketplace with `codex plugin marketplace add https://github.com/tjentic/python-standards.git`
+  and run `codex plugin add python@tjentic-python`. For project-only use, set
+  `enabled = false` in your user config under `[plugins."python@tjentic-python"]`.
+  The trusted project's plugin entry enables it there. Open the project and review
+  the plugin hooks when prompted or through `/hooks` before starting a fresh session.
 
 Use `python:conventions` for implementation guidance. For a PR or working change, use [the shared `dev:review` skill](https://github.com/tjentic/dev-standards) to review the whole change against its adopted standards. Teams that select individual convention files for checked-in project instructions can continue using their pinned paths. [Agent entry point](skills/conventions/SKILL.md)
 

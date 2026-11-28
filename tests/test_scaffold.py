@@ -42,6 +42,8 @@ def test_scaffold_generates_installable_project(tmp_path: Path) -> None:
         ".gitignore",
         ".python-version",
         ".github/workflows/ci.yml",
+        ".claude/settings.json",
+        ".codex/config.toml",
         "src/river_gauge/__init__.py",
         "src/river_gauge/py.typed",
         "tests/test_import.py",
@@ -49,6 +51,9 @@ def test_scaffold_generates_installable_project(tmp_path: Path) -> None:
         "CLAUDE.md",
     }
     metadata = tomllib.loads((project / "pyproject.toml").read_text(encoding="utf-8"))
+    source = Path(__file__).resolve().parents[1]
+    for config in (".claude/settings.json", ".codex/config.toml"):
+        assert (project / config).read_bytes() == (source / config).read_bytes()
     assert metadata["project"] == {
         "name": "river-gauge",
         "version": "0.1.0",

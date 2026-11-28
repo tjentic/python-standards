@@ -28,6 +28,8 @@ _TEMPLATES = {
     ".gitattributes": "gitattributes.in",
     ".gitignore": "gitignore.in",
     ".github/workflows/ci.yml": "ci.yml.in",
+    ".claude/settings.json": "claude-settings.json.in",
+    ".codex/config.toml": "codex-config.toml.in",
     "AGENTS.md": "AGENTS.md.in",
     "tests/test_import.py": "test_import.py.in",
 }
