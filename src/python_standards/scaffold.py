@@ -11,6 +11,8 @@ from importlib.resources import files
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from repo_standards import starter_files
+
 from python_standards.errors import PythonStandardsError
 
 
@@ -28,8 +30,6 @@ _TEMPLATES = {
     ".gitattributes": "gitattributes.in",
     ".gitignore": "gitignore.in",
     ".github/workflows/ci.yml": "ci.yml.in",
-    ".claude/settings.json": "claude-settings.json.in",
-    ".codex/config.toml": "codex-config.toml.in",
     "AGENTS.md": "AGENTS.md.in",
     "tests/test_import.py": "test_import.py.in",
 }
@@ -99,9 +99,20 @@ def _publish(staged: Path, project: Path) -> None:
 
 
 def create(
-    destination: Path, name: str, python: str, description: str | None, dry_run: bool
+    destination: Path,
+    name: str,
+    python: str,
+    description: str | None,
+    dry_run: bool,
+    *,
+    catalog: Path | None = None,
+    selected: tuple[str, ...] = (),
 ) -> Path:
     rendered = _project_files(name, python, description)
+    additions = starter_files(
+        (path.as_posix() for path in rendered), catalog=catalog, selected=selected
+    )
+    rendered.update({Path(path): text for path, text in additions.items()})
     if not destination.is_dir():
         raise ScaffoldError(f"destination does not exist: {destination}")
     project = destination / name
@@ -143,10 +154,29 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--description", help="one-line project description")
     parser.add_argument("--dry-run", action="store_true", help="preview project files")
+    parser.add_argument(
+        "--catalog",
+        type=Path,
+        help="use this standards catalog for setup and generated CI",
+    )
+    parser.add_argument(
+        "--select",
+        action="append",
+        default=[],
+        help="additional catalog entry to enable",
+    )
     args = parser.parse_args(argv)
     try:
-        create(args.destination, args.name, args.python, args.description, args.dry_run)
-    except (ScaffoldError, OSError) as error:
+        create(
+            args.destination,
+            args.name,
+            args.python,
+            args.description,
+            args.dry_run,
+            catalog=args.catalog,
+            selected=tuple(args.select),
+        )
+    except (ScaffoldError, ValueError, TypeError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
     return 0
