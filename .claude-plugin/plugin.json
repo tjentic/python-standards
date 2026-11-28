@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "python-standards",
+  "name": "python",
   "description": "Use the selected Python engineering standards to write and review Python projects.",
   "author": { "name": "Tommy Seery" }
 }
