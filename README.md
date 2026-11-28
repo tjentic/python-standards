@@ -23,7 +23,7 @@ The directory directly below `standards/` gives each entry its kind. A reviewer 
 
 ### Load the conventions in an agent session
 
-Enable the `python` plugin for the project to load the full Python conventions on startup and resume. The bundled `SessionStart` hooks read the Markdown from the installed package using Python 3 on the host's `python` command. They send the files in groups that fit the native hook output limit.
+Enable the `python` plugin for the project to load the full Python conventions on startup and resume. The bundled `SessionStart` hooks read the Markdown from the installed package using the packaged launcher and Python 3 on PATH. On Windows, Codex also uses the `pythonw` executable supplied with Python. They send the files in groups that fit the native hook output limit.
 
 This repository and projects created by `new-python-project` select
 `python@tjentic-python` in the native project settings. For an existing project,
@@ -74,3 +74,7 @@ uv run --locked mypy
 uv run --locked pytest
 uv run --locked check-python-standards --root .
 ```
+
+## Updating plugin hooks
+
+Edit the shared command registrations in `hooks/hooks.json`. The generated Codex configuration and its Windows helper live together in `.codex-plugin/`. From the `plugin-tools` checkout at the revision pinned in CI, run `python bundle.py /path/to/this-plugin` and commit the generated bundle. CI checks the launcher and both native manifests against that revision.

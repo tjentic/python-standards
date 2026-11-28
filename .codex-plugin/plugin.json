@@ -1,0 +1,8 @@
+{
+  "author": {
+    "name": "Tommy Seery"
+  },
+  "description": "Use the selected Python engineering standards to write and review Python projects.",
+  "hooks": "./.codex-plugin/hooks.json",
+  "name": "python"
+}
