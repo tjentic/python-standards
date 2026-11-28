@@ -38,6 +38,9 @@ merge the plugin and marketplace entries into the corresponding files.
   `enabled = false` in your user config under `[plugins."python@tjentic-python"]`.
   The trusted project's plugin entry enables it there. Open the project and review
   the plugin hooks when prompted or through `/hooks` before starting a fresh session.
+  If an initial marketplace sync marks reviewed hooks as modified, inspect and
+  approve the refreshed package in `/hooks`. Verify a fresh session receives
+  the Python conventions.
 
 Use `python:conventions` for implementation guidance. For a PR or working change, use [the shared `dev:review` skill](https://github.com/tjentic/dev-standards) to review the whole change against its adopted standards. Teams that select individual convention files for checked-in project instructions can continue using their pinned paths. [Agent entry point](skills/conventions/SKILL.md)
 
