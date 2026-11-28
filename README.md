@@ -33,14 +33,13 @@ merge the plugin and marketplace entries into the corresponding files.
 - **Claude Code.** Open the trusted checkout and accept the project plugin
   installation prompt. For manual setup, run `claude plugin marketplace add tjentic/python-standards`,
   then `claude plugin install python@tjentic-python --scope project` in the checkout.
-- **Codex.** Register the marketplace with `codex plugin marketplace add https://github.com/tjentic/python-standards.git`
-  and run `codex plugin add python@tjentic-python`. For project-only use, set
-  `enabled = false` in your user config under `[plugins."python@tjentic-python"]`.
-  The trusted project's plugin entry enables it there. Open the project and review
-  the plugin hooks when prompted or through `/hooks` before starting a fresh session.
-  If an initial marketplace sync marks reviewed hooks as modified, inspect and
-  approve the refreshed package in `/hooks`. Verify a fresh session receives
-  the Python conventions.
+- **Codex.** Open a session in the trusted checkout. Codex reads the project's
+  marketplace and plugin declarations and fetches the package. Once it appears
+  in `/hooks`, review the Python hooks and start a fresh session. Project
+  adoption works with an empty user plugin list. If you previously installed
+  Python for your whole account, set `enabled = false` under
+  `[plugins."python@tjentic-python"]` in the user config for project-only use.
+  If a marketplace refresh marks a hook as modified, review the new package.
 
 Use `python:conventions` for implementation guidance. For a PR or working change, use [the shared `dev:review` skill](https://github.com/tjentic/dev-standards) to review the whole change against its adopted standards. Teams that select individual convention files for checked-in project instructions can continue using their pinned paths. [Agent entry point](skills/conventions/SKILL.md)
 
