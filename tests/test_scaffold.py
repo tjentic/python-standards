@@ -70,6 +70,9 @@ def test_scaffold_generates_installable_project(tmp_path: Path) -> None:
     policy = tomllib.loads(
         (Path(__file__).parents[1] / "pyproject.toml").read_text(encoding="utf-8")
     )
+    # Generated libraries use the shared tooling policy for their own source layout.
+    policy["tool"]["mypy"]["files"] = ["src", "tests"]
+    policy["tool"]["pytest"]["testpaths"] = ["tests"]
     for tool in ("ruff", "mypy", "pytest"):
         assert metadata["tool"][tool] == policy["tool"][tool]
     assert (project / "CLAUDE.md").readlink() == Path("AGENTS.md")
