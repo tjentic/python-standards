@@ -5,23 +5,65 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/load_conventions.py\" code-style code-excerpts error-handling"
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/tj_hook",
+            "args": [
+              "--",
+              "python",
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py",
+              "code-style",
+              "code-excerpts",
+              "error-handling"
+            ]
           },
           {
             "type": "command",
-            "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/load_conventions.py\" domain-design enums dispatch"
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/tj_hook",
+            "args": [
+              "--",
+              "python",
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py",
+              "domain-design",
+              "enums",
+              "dispatch"
+            ]
           },
           {
             "type": "command",
-            "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/load_conventions.py\" imports modules-and-exports"
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/tj_hook",
+            "args": [
+              "--",
+              "python",
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py",
+              "imports",
+              "modules-and-exports"
+            ]
           },
           {
             "type": "command",
-            "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/load_conventions.py\" project-layout dependency-selection"
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/tj_hook",
+            "args": [
+              "--",
+              "python",
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py",
+              "project-layout",
+              "dependency-selection"
+            ]
           },
           {
             "type": "command",
-            "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/load_conventions.py\" toolchain testing"
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/tj_hook",
+            "args": [
+              "--",
+              "python",
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py",
+              "toolchain",
+              "testing"
+            ]
           }
         ]
       }
