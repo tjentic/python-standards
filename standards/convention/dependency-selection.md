@@ -5,8 +5,6 @@ not a catalogue: a library appears here only once Tommy standardises on it.
 
 ## Baseline
 
-- The standard library comes first; a dependency must add something it cannot do adequately. Why: every
-  dependency is code to update, audit and lock. Source: *Effective Python*. [bootstrap default]
 - The baseline tooling is uv, ruff, mypy and pytest, all in the `dev` group; [build and tooling](toolchain.md) owns how they run.
   [bootstrap default]
 - Framework and domain libraries (web, HTTP clients, databases, browser automation, data and ML) are chosen per
@@ -14,7 +12,20 @@ not a catalogue: a library appears here only once Tommy standardises on it.
 
 ## House
 
-- Assess maintenance before adopting a dependency. Prefer type information (`py.typed` or a stub package).
+- Search PyPI before writing any general-purpose code: a class, decorator, parser, encoder, conversion,
+  retry loop or algorithm that another project would need unchanged. Write it yourself only when the survey
+  finds no package that does the job the way the project needs, and say so in the change. A dependency is
+  not a cost to minimise; reinvented code is. Why: the package is tested by everyone who uses it, and the
+  project keeps only its own logic. Tommy, 2026-11-29, after hand-written Rust duplicated maintained crates.
+  [house]
+- Survey the candidates on PyPI before choosing; never take the first package found. Choose the one that is
+  actively maintained, with a recent release and recent commits, and among those the one most widely depended
+  on. Name the candidates compared in the change description. Why: the first candidate found can be dormant
+  while a maintained alternative exists. Tommy, 2026-11-29. [house]
+- Code a convention shows by hand does not override these rules. When a maintained package provides it, use
+  the package and propose correcting the convention. In review, hand-written general-purpose code that a
+  maintained package provides is a finding; name the package. Tommy, 2026-11-29. [house]
+- Prefer type information (`py.typed` or a stub package).
   An untyped dependency needs a recorded reason and a narrow typed boundary; keep strict mypy elsewhere and
   test data conversion and relevant failure paths. [style](code-style.md) owns `Any`, casts and specific ignores.
   Why: useful implementations can lack typing without justifying untyped application code. [house]
