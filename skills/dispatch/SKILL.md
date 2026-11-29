@@ -1,7 +1,12 @@
+---
+name: dispatch
+description: Use when Python code selects an implementation or behavior by a key, member or type.
+---
+
 # Python dispatch
 
 Owns how behaviour is chosen by a key. Defining the key itself
-belongs to [enums](enums.md).
+belongs to [enums](../enums/SKILL.md).
 
 ## Baseline
 

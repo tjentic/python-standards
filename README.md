@@ -4,26 +4,26 @@ Use these conventions when writing or reviewing Python, run the source checker o
 
 ## Using the conventions
 
-The directory directly below `standards/` gives each entry its kind. A reviewer can find the review criteria in any selected standards checkout with the same glob, `standards/convention/*.md`. Choose the entries that apply to the change. [Python conventions](standards/convention/)
+Each convention lives in full in the skill that applies it, so invoking the skill loads the whole rule. Choose the skills that apply to the change. [Python skills](skills/)
 
-| Entry | Use it for |
+| Skill | Use it for |
 | --- | --- |
-| [Code style](standards/convention/code-style.md) | Naming, annotations, formatting and idioms |
-| [Code excerpts](standards/convention/code-excerpts.md) | Quoting Python in a written explanation |
-| [Dependency selection](standards/convention/dependency-selection.md) | Deciding whether to add a library and how to consume it |
-| [Dispatch](standards/convention/dispatch.md) | Selecting an implementation by key or type |
-| [Domain design](standards/convention/domain-design.md) | Records, values, invariants and behavior |
-| [Enums](standards/convention/enums.md) | Closed choices and the data carried by each member |
-| [Error handling](standards/convention/error-handling.md) | Exception types, propagation and cleanup |
-| [Imports](standards/convention/imports.md) | Consuming a package's public API |
-| [Modules and exports](standards/convention/modules-and-exports.md) | Module boundaries, import namespaces and public names |
-| [Project layout](standards/convention/project-layout.md) | Distribution roots, workspaces and executable entry points |
-| [Testing](standards/convention/testing.md) | Test layout, fixtures, naming and isolation |
-| [Toolchain](standards/convention/toolchain.md) | Python versions, build metadata, dependencies and CI checks |
+| [`python:code-style`](skills/code-style/SKILL.md) | Naming, annotations, formatting and idioms |
+| [`python:code-excerpts`](skills/code-excerpts/SKILL.md) | Quoting Python in a written explanation |
+| [`python:dependency-selection`](skills/dependency-selection/SKILL.md) | Deciding whether to add a library and how to consume it |
+| [`python:dispatch`](skills/dispatch/SKILL.md) | Selecting an implementation by key or type |
+| [`python:domain-design`](skills/domain-design/SKILL.md) | Records, values, invariants and behavior |
+| [`python:enums`](skills/enums/SKILL.md) | Closed choices and the data carried by each member |
+| [`python:error-handling`](skills/error-handling/SKILL.md) | Exception types, propagation and cleanup |
+| [`python:imports`](skills/imports/SKILL.md) | Consuming a package's public API |
+| [`python:modules-and-exports`](skills/modules-and-exports/SKILL.md) | Module boundaries, import namespaces and public names |
+| [`python:project-layout`](skills/project-layout/SKILL.md) | Distribution roots, workspaces and executable entry points |
+| [`python:testing`](skills/testing/SKILL.md) | Test layout, fixtures, naming and isolation |
+| [`python:toolchain`](skills/toolchain/SKILL.md) | Python versions, build metadata, dependencies and CI checks |
 
 ### Load the conventions in an agent session
 
-Enable the `python` plugin for the project to load the full Python conventions on startup and resume. The bundled `SessionStart` hooks read the Markdown from the installed package using the packaged launcher and Python 3 on PATH. On Windows, Codex also uses the `pythonw` executable supplied with Python. They send the files in groups that fit the native hook output limit.
+Enable the `python` plugin for the project to load the full Python conventions on startup and resume. The bundled `SessionStart` hooks read the convention skills from the installed package using the packaged launcher and Python 3 on PATH. On Windows, Codex also uses the `pythonw` executable supplied with Python. They send the skills' text in groups that fit the native hook output limit.
 
 This repository and projects created by `new-python-project` select
 `python@tjentic-python` in the native project settings. For an existing project,
@@ -41,7 +41,7 @@ merge the plugin and marketplace entries into the corresponding files.
   `[plugins."python@tjentic-python"]` in the user config for project-only use.
   If a marketplace refresh marks a hook as modified, review the new package.
 
-Use `python:conventions` for implementation guidance. For a PR or working change, use [the shared `dev:review` skill](https://github.com/tjentic/dev-standards) to review the whole change against its adopted standards. Teams that select individual convention files for checked-in project instructions can continue using their pinned paths. [Agent entry point](skills/conventions/SKILL.md)
+Use the convention skill for the subject at hand, such as `python:imports`. For a PR or working change, use [the shared `dev:review` skill](https://github.com/tjentic/dev-standards) to review the whole change against its adopted standards. Teams that select individual convention files for checked-in project instructions can pin each skill's `SKILL.md` path instead.
 
 When upgrading from the previous plugin name, change your marketplace entry and project settings from `python-standards` to `python`, then reinstall from the same repository.
 
@@ -57,12 +57,12 @@ uv tool install .
 
 | Command | Use it for |
 | --- | --- |
-| [check-python-standards](standards/tool/check-python-standards.md) | Check an existing project and report source or layout findings. |
-| [new-python-project](standards/tool/new-python-project.md) | Preview or create a typed Python package with tests and CI. |
+| [check-python-standards](skills/check-standards/SKILL.md) (`python:check-standards`) | Check an existing project and report source or layout findings. |
+| [new-python-project](skills/new-project/SKILL.md) (`python:new-project`) | Preview or create a typed Python package with tests and CI. |
 
 ## Contributing and learning
 
-Maintainers use the [adopting conventions instruction](standards/instruction/adopting-conventions.md) to evaluate proposed house rules. For a sequence of Python topics and practical examples, follow the [learning path](standards/guide/learning-path.md).
+Maintainers use the [adopting conventions skill](skills/adopting-conventions/SKILL.md) to evaluate proposed house rules. For a sequence of Python topics and practical examples, follow the [learning path](standards/guide/learning-path.md).
 
 ## Development checks
 

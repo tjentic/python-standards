@@ -1,3 +1,8 @@
+---
+name: error-handling
+description: Use when defining, raising, catching or propagating Python exceptions, or cleaning up after a failure.
+---
+
 # Python error handling
 
 Owns exception types, raising, catching, propagation and cleanup.
@@ -23,7 +28,7 @@ Owns exception types, raising, catching, propagation and cleanup.
   removes it. Source: language reference, "The assert statement". [ecosystem]
 - Cleanup is a `with` block or `try`/`finally`, never `__del__`. Enforced by `PY012`. Source: PEP 343; data model docs. [ecosystem]
 - An entry point catches the package's base error to print one message and exit non-zero; anything else
-  propagates with its traceback. Source: follows [project structure](project-layout.md)'s entry-point rule. [bootstrap default]
+  propagates with its traceback. Source: follows [project structure](../project-layout/SKILL.md)'s entry-point rule. [bootstrap default]
 
 ```python
 try:

@@ -1,6 +1,11 @@
+---
+name: domain-design
+description: Use when modelling Python records, values, invariants or shared behavior, or deciding which type owns a rule.
+---
+
 # Python domain design
 
-Owns how records, values, invariants and shared behaviour are modelled; closed choices belong to [enums](enums.md).
+Owns how records, values, invariants and shared behaviour are modelled; closed choices belong to [enums](../enums/SKILL.md).
 Entities, aggregates, layers and persistence mapping are house
 decisions; none is recorded.
 
@@ -25,7 +30,7 @@ decisions; none is recorded.
   for a stateless operation on standard-library or third-party objects, or one with no natural type owner.
   A function taking an object is the usual alternative to a C# extension method; it is called as
   `operation(value)`. Do not introduce a class containing only static methods to provide a namespace;
-  [modules](modules-and-exports.md) owns meaningful module names. Enforced by `PY015`. [house]
+  [modules](../modules-and-exports/SKILL.md) owns meaningful module names. Enforced by `PY015`. [house]
 - Keep provider lookups and serialization with the adapter that owns the connection. Pass domain values
   directly to the operation that uses them. For example, a workflow gives its model-family enum to the
   session launcher. The adapter resolves the provider's current model ID when it builds the request.
@@ -69,3 +74,7 @@ class PageCount:
 is_pdf = has_suffix(Path("report.PDF"), ".pdf")
 total = PageCount(3).combined(PageCount(2))
 ```
+
+## Check
+
+For modeling or dispatch, identify where the invariant belongs and how callers select behavior. [Enums](../enums/SKILL.md) · [Dispatch](../dispatch/SKILL.md)

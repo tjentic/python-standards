@@ -1,3 +1,8 @@
+---
+name: code-excerpts
+description: Use when quoting Python source in a review, explanation or other written answer.
+---
+
 # Python code excerpts
 
 Owns how Python is quoted in an explanation.
@@ -19,3 +24,7 @@ Example:
 def total(lines: Sequence[Line]) -> Decimal:
     return sum((line.amount for line in lines), start=Decimal(0))
 ````
+
+## Check
+
+When showing source in a review, quote the relevant lines.
