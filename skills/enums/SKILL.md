@@ -1,7 +1,12 @@
+---
+name: enums
+description: Use when defining or handling a closed set of choices in Python, or the data each member carries.
+---
+
 # Python enums
 
 Owns how a closed set of choices is defined and handled. Choosing
-behaviour per member belongs to [dispatch](dispatch.md).
+behaviour per member belongs to [dispatch](../dispatch/SKILL.md).
 
 ## Baseline
 

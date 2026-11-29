@@ -1,3 +1,8 @@
+---
+name: toolchain
+description: Use when choosing Python versions, editing pyproject.toml metadata or dependency declarations, or configuring Ruff, mypy, pytest, uv or CI checks.
+---
+
 # Python toolchain
 
 Owns the toolchain, the Python version policy, `pyproject.toml` metadata, dependency declarations, the
@@ -37,13 +42,13 @@ verification gate and CI.
 
 ## House
 
-- In a script repository ([project structure](project-layout.md)), mypy `files` and pytest `testpaths` name the authored script and
+- In a script repository ([project structure](../project-layout/SKILL.md)), mypy `files` and pytest `testpaths` name the authored script and
   test directories, and generated copies are excluded from the gate. The 3.12 floor applies to shipped scripts
   too: a `sys.version_info` guard checks `(3, 12)`, and documentation naming a minimum names 3.12.
   Tommy, 2026-10-18. [house]
-- Repository-owned libraries ([project structure](project-layout.md)) declare build metadata and runtime dependencies in each
+- Repository-owned libraries ([project structure](../project-layout/SKILL.md)) declare build metadata and runtime dependencies in each
   package member's `pyproject.toml`; their workspace shares the root `uv.lock`. Other repositories declare
-  ordinary package dependencies in their own projects and lockfiles, following [libraries](dependency-selection.md) for source
+  ordinary package dependencies in their own projects and lockfiles, following [libraries](../dependency-selection/SKILL.md) for source
   selection. A Git dependency on a nested package specifies its `subdirectory`. The deployed entry point must
   use an interpreter environment containing those dependencies; a development environment or dependency
   declaration alone does not supply imports to a host-invoked script. Verify the deployed entry point on

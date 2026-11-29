@@ -1,7 +1,12 @@
+---
+name: modules-and-exports
+description: Use when dividing Python code into modules and packages, naming them, or choosing what each exposes.
+---
+
 # Python modules and exports
 
-Owns how our code is divided into named modules and packages and what each exposes. [project structure](project-layout.md)
-owns distribution roots and source/test folders; [build and tooling](toolchain.md) owns building and delivering packages.
+Owns how our code is divided into named modules and packages and what each exposes. [project structure](../project-layout/SKILL.md)
+owns distribution roots and source/test folders; [build and tooling](../toolchain/SKILL.md) owns building and delivering packages.
 
 ## Baseline
 
@@ -34,7 +39,7 @@ owns distribution roots and source/test folders; [build and tooling](toolchain.m
   distribution for every helper. A small cohesive module can stay a file until a real boundary warrants
   a subpackage. Why: qualified names preserve ownership as the library grows. Tommy, 2026-10-27. [house]
 - Shared behaviour has one authored implementation in its responsible repository. Put its API in that
-  owner's package, migrate consumers through [imports](imports.md), and remove the superseded implementations
+  owner's package, migrate consumers through [imports](../imports/SKILL.md), and remove the superseded implementations
   in the same cutover. Why: repository separation must not create separately maintained copies.
   Tommy, 2026-10-27. [house]
 
@@ -62,8 +67,8 @@ __all__ = ["prepend"]
 from acme_cli.paths import prepend
 ```
 
-This example uses regular packages. [modules](modules-and-exports.md) decides whether independent distributions need a
-shared import namespace; [project structure](project-layout.md) defines that source layout and [build and tooling](toolchain.md) owns its backend
+This example uses regular packages. [modules](SKILL.md) decides whether independent distributions need a
+shared import namespace; [project structure](../project-layout/SKILL.md) defines that source layout and [build and tooling](../toolchain/SKILL.md) owns its backend
 configuration and delivery. Shared namespaces are not required merely to add nested capabilities.
 References: [Python modules and packages](https://docs.python.org/3/tutorial/modules.html),
 [PEP 8 interfaces](https://peps.python.org/pep-0008/#public-and-internal-interfaces),

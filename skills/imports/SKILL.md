@@ -1,7 +1,12 @@
+---
+name: imports
+description: Use when writing or changing a Python import, or a public API that callers import.
+---
+
 # Python imports
 
-Owns how callers consume Python modules and packages. [modules](modules-and-exports.md) owns namespace and API design;
-[libraries](dependency-selection.md) owns dependency selection; [build and tooling](toolchain.md) owns declarations and runtime delivery.
+Owns how callers consume Python modules and packages. [modules](../modules-and-exports/SKILL.md) owns namespace and API design;
+[libraries](../dependency-selection/SKILL.md) owns dependency selection; [build and tooling](../toolchain/SKILL.md) owns declarations and runtime delivery.
 
 ## Baseline
 
@@ -25,8 +30,8 @@ Owns how callers consume Python modules and packages. [modules](modules-and-expo
 
 ## House
 
-- A cross-repository import consumes an installed dependency, following [libraries](dependency-selection.md) and
-  [build and tooling](toolchain.md). Diagnose a missing import in the interpreter that actually runs the entry point:
+- A cross-repository import consumes an installed dependency, following [libraries](../dependency-selection/SKILL.md) and
+  [build and tooling](../toolchain/SKILL.md). Diagnose a missing import in the interpreter that actually runs the entry point:
   check the declared distribution, resolved dependency and delivered package. Do not compensate by
   finding a sibling checkout, adding that checkout to `sys.path`/`PYTHONPATH`, or loading its source
   through `spec_from_file_location`. A documented host adapter can establish its shipped bundle's
@@ -53,3 +58,7 @@ Verify: the hook succeeds with the producer checkout unavailable on Windows and 
 References: [Python import system](https://docs.python.org/3/reference/import.html),
 [PEP 8 imports](https://peps.python.org/pep-0008/#imports),
 [Python package execution](https://docs.python.org/3/library/__main__.html).
+
+## Check
+
+For an import or public API change, trace which distribution owns the module and which installed names its callers consume. [Modules and exports](../modules-and-exports/SKILL.md)
