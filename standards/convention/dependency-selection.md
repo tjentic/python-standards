@@ -5,8 +5,6 @@ not a catalogue: a library appears here only once Tommy standardises on it.
 
 ## Baseline
 
-- The standard library comes first; a dependency must add something it cannot do adequately. Why: every
-  dependency is code to update, audit and lock. Source: *Effective Python*. [bootstrap default]
 - The baseline tooling is uv, ruff, mypy and pytest, all in the `dev` group; [build and tooling](toolchain.md) owns how they run.
   [bootstrap default]
 - Framework and domain libraries (web, HTTP clients, databases, browser automation, data and ML) are chosen per
@@ -14,7 +12,11 @@ not a catalogue: a library appears here only once Tommy standardises on it.
 
 ## House
 
-- Assess maintenance before adopting a dependency. Prefer type information (`py.typed` or a stub package).
+- Don't reinvent what a tried and tested package already does the way the project needs; write it yourself
+  only when no package does the job that way. A dependency is not a cost to minimise; reinvented code is.
+  When several packages fit, choose the one the ecosystem treats as canonical. Why: the package is tested by
+  everyone who uses it, and the project keeps only its own logic. Tommy, 2026-11-29. [house]
+- Prefer type information (`py.typed` or a stub package).
   An untyped dependency needs a recorded reason and a narrow typed boundary; keep strict mypy elsewhere and
   test data conversion and relevant failure paths. [style](code-style.md) owns `Any`, casts and specific ignores.
   Why: useful implementations can lack typing without justifying untyped application code. [house]
