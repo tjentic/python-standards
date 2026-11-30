@@ -55,6 +55,16 @@ When upgrading from the old per-repository marketplace (`python@tjentic-python`)
 
 The marketplace pins the commit each client installs, and a merge to `main` here moves that pin. Give the plugin a version and a Git tag when making a release. The Python distribution uses a fixed development version for building the terminal tools.
 
+## Labels
+
+The conventions preserve the origin of a rule with three labels.
+
+| Label | Meaning |
+| --- | --- |
+| `ecosystem` | Established Python practice, supported by a cited source such as a PEP or the Python documentation. |
+| `bootstrap default` | A choice the maintainer adopted among reasonable alternatives. The original baseline was adopted on 17 October 2026. |
+| `house` | A maintainer decision grounded in project experience. |
+
 ## Terminal tools
 
 Install the commands from this checkout with uv.
