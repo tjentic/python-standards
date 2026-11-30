@@ -12,6 +12,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from repo_standards import starter_files
+from repo_standards.errors import RepoStandardsError
 
 from python_standards.errors import PythonStandardsError
 
@@ -105,13 +106,10 @@ def create(
     description: str | None,
     dry_run: bool,
     *,
-    catalog: Path | None = None,
     selected: tuple[str, ...] = (),
 ) -> Path:
     rendered = _project_files(name, python, description)
-    additions = starter_files(
-        (path.as_posix() for path in rendered), catalog=catalog, selected=selected
-    )
+    additions = starter_files((path.as_posix() for path in rendered), selected=selected)
     rendered.update({Path(path): text for path, text in additions.items()})
     if not destination.is_dir():
         raise ScaffoldError(f"destination does not exist: {destination}")
@@ -155,15 +153,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--description", help="one-line project description")
     parser.add_argument("--dry-run", action="store_true", help="preview project files")
     parser.add_argument(
-        "--catalog",
-        type=Path,
-        help="use this standards catalog for setup and generated CI",
-    )
-    parser.add_argument(
         "--select",
         action="append",
         default=[],
-        help="additional catalog entry to enable",
+        metavar="PLUGIN",
+        help="also enable this tjentic plugin by name, such as learning",
     )
     args = parser.parse_args(argv)
     try:
@@ -173,10 +167,9 @@ def main(argv: list[str] | None = None) -> int:
             args.python,
             args.description,
             args.dry_run,
-            catalog=args.catalog,
             selected=tuple(args.select),
         )
-    except (ScaffoldError, ValueError, TypeError, OSError) as error:
+    except (ScaffoldError, RepoStandardsError, ValueError, TypeError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
     return 0

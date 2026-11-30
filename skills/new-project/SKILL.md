@@ -18,6 +18,6 @@ The command creates a new directory. An existing destination with the requested 
 
 The scaffold declares the Python contributor plugin in both native project plugin sections. To receive the conventions in a session, complete the host installation and hook trust steps. [Agent setup](https://github.com/tjentic/python-standards#load-the-conventions-in-an-agent-session)
 
-The generator uses the shared standards catalog to select contributor plugins from the planned files and installs its pinned repository standards workflow. CI checks selections again as the repository changes. [Repository setup](https://github.com/tjentic/plugin-template#set-up-a-repository)
+The generator reads the plugin list in the [tjentic marketplace](https://github.com/tjentic/marketplace) to select contributor plugins (`<name>@tjentic`) from the planned files, and installs its pinned repository standards workflow. It needs network access to fetch that list. CI checks selections again as the repository changes. [Repository setup](https://github.com/tjentic/plugin-template#set-up-a-repository)
 
-Pass `--catalog PATH` to generate a project with your own policy. The generator copies that catalog into the new repository for CI. Repeat `--select ENTRY` for additional explicit selections.
+Repeat `--select PLUGIN` to add a plugin that no planned file selects, using its plain name from the marketplace, such as `--select learning`.
