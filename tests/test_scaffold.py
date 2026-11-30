@@ -52,13 +52,20 @@ def test_scaffold_generates_installable_project(tmp_path: Path) -> None:
         "CLAUDE.md",
     }
     metadata = tomllib.loads((project / "pyproject.toml").read_text(encoding="utf-8"))
-    plugin = "python@tjentic-python"
-    assert json.loads((project / ".claude/settings.json").read_text(encoding="utf-8"))[
-        "enabledPlugins"
-    ] == {plugin: True}
-    assert tomllib.loads((project / ".codex/config.toml").read_text(encoding="utf-8"))[
-        "plugins"
-    ] == {plugin: {"enabled": True}}
+    plugin = "python@tjentic"
+    claude = json.loads((project / ".claude/settings.json").read_text(encoding="utf-8"))
+    assert claude["enabledPlugins"] == {plugin: True}
+    assert claude["extraKnownMarketplaces"] == {
+        "tjentic": {"source": {"source": "github", "repo": "tjentic/marketplace"}}
+    }
+    codex = tomllib.loads((project / ".codex/config.toml").read_text(encoding="utf-8"))
+    assert codex["plugins"] == {plugin: {"enabled": True}}
+    assert codex["marketplaces"] == {
+        "tjentic": {
+            "source_type": "git",
+            "source": "https://github.com/tjentic/marketplace.git",
+        }
+    }
     assert metadata["project"] == {
         "name": "river-gauge",
         "version": "0.1.0",
@@ -96,6 +103,39 @@ def test_scaffold_generates_installable_project(tmp_path: Path) -> None:
             content = path.read_bytes()
             assert b"\r" not in content
             assert re.search(rb"__[A-Z_]+__", content) is None
+
+
+def test_scaffold_select_adds_a_plugin_by_name_to_files_and_ci(tmp_path: Path) -> None:
+    assert generate(tmp_path, "--name", "teacher", "--select", "learning") == 0
+    project = tmp_path / "teacher"
+    claude = json.loads((project / ".claude/settings.json").read_text(encoding="utf-8"))
+    assert claude["enabledPlugins"] == {
+        "python@tjentic": True,
+        "learning@tjentic": True,
+    }
+    workflow = (project / ".github/workflows/repository-standards.yml").read_text(
+        encoding="utf-8"
+    )
+    assert "select: learning" in workflow
+
+
+def test_scaffold_reports_an_unknown_plugin_name(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert generate(tmp_path, "--name", "lost", "--select", "nonsuch") == 1
+    assert "Unknown plugins: nonsuch" in capsys.readouterr().err
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_scaffold_reports_an_unreachable_marketplace(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    missing = (tmp_path / "missing").as_uri()
+    monkeypatch.setenv("GIT_CONFIG_KEY_0", f"url.{missing}.insteadOf")
+    assert generate(tmp_path, "--name", "offline") == 1
+    assert "Cannot fetch" in capsys.readouterr().err
 
 
 def test_scaffold_uses_current_minor_and_omits_absent_description(

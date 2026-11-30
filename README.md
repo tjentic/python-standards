@@ -26,26 +26,35 @@ Each convention lives in full in the skill that applies it, so invoking the skil
 Enable the `python` plugin for the project to load the full Python conventions on startup and resume. The bundled `SessionStart` hooks read the convention skills from the installed package using the packaged launcher and Python 3 on PATH. On Windows, Codex also uses the `pythonw` executable supplied with Python. They send the skills' text in groups that fit the native hook output limit.
 
 This repository and projects created by `new-python-project` select
-`python@tjentic-python` in the native project settings. For an existing project,
-merge the plugin and marketplace entries into the corresponding files.
+`python@tjentic` in the native project settings. Every tjentic plugin comes
+from one marketplace, `tjentic/marketplace`, at the commit it pins. This
+repository publishes no marketplace of its own. For an existing project,
+run `repo-standards apply .` from [plugin-template](https://github.com/tjentic/plugin-template#set-up-a-repository)
+to merge the plugin and marketplace entries into the corresponding files.
 [Claude project settings](.claude/settings.json) · [Codex project settings](.codex/config.toml)
 
 - **Claude Code.** Open the trusted checkout and accept the project plugin
-  installation prompt. For manual setup, run `claude plugin marketplace add tjentic/python-standards`,
-  then `claude plugin install python@tjentic-python --scope project` in the checkout.
+  installation prompt. For manual setup, run `claude plugin marketplace add tjentic/marketplace`,
+  then `claude plugin install python@tjentic --scope project` in the checkout.
 - **Codex.** Open a session in the trusted checkout. Codex reads the project's
   marketplace and plugin declarations and fetches the package. Once it appears
   in `/hooks`, review the Python hooks and start a fresh session. Project
   adoption works with an empty user plugin list. If you previously installed
   Python for your whole account, set `enabled = false` under
-  `[plugins."python@tjentic-python"]` in the user config for project-only use.
+  `[plugins."python@tjentic"]` in the user config for project-only use.
+  For a manual install, run `codex plugin marketplace add tjentic/marketplace`
+  then `codex plugin add python@tjentic`.
   If a marketplace refresh marks a hook as modified, review the new package.
+
+New plugins are registered in
+[`plugins.toml`](https://github.com/tjentic/marketplace/blob/main/plugins.toml)
+in `tjentic/marketplace`.
 
 Use the convention skill for the subject at hand, such as `python:imports`. For a PR or working change, use [the shared `dev:review` skill](https://github.com/tjentic/dev-standards) to review the whole change against its adopted standards. Teams that select individual convention files for checked-in project instructions can pin each skill's `SKILL.md` path instead.
 
-When upgrading from the previous plugin name, change your marketplace entry and project settings from `python-standards` to `python`, then reinstall from the same repository.
+When upgrading from the old per-repository marketplace (`python@tjentic-python`), run `repo-standards apply .` to replace it with `python@tjentic`, then reinstall from `tjentic/marketplace`.
 
-During development the plugin follows commits on `main`. Give it a version and a Git tag when making a release. The Python distribution uses a fixed development version for building the terminal tools.
+The marketplace pins the commit each client installs, and a merge to `main` here moves that pin. Give the plugin a version and a Git tag when making a release. The Python distribution uses a fixed development version for building the terminal tools.
 
 ## Terminal tools
 

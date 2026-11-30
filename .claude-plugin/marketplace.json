@@ -1,7 +1,0 @@
-{
-  "name": "tjentic-python",
-  "owner": { "name": "TJentic" },
-  "plugins": [
-    { "name": "python", "source": "./" }
-  ]
-}
