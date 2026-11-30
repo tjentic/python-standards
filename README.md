@@ -115,7 +115,7 @@ cd demo-tool
 uv sync
 ```
 
-The command creates a new directory. An existing destination with the requested project name causes creation to stop. The new package includes a typed `src/` tree, a pytest import check, a CI workflow, and project instructions shared through a relative `CLAUDE.md` symlink to `AGENTS.md`. Commit the generated lockfile with the project. [Project layout](plugins/python/skills/conventions/project-layout/SKILL.md) · [Toolchain](plugins/python/skills/conventions/toolchain/SKILL.md)
+The command creates a new directory. An existing destination with the requested project name causes creation to stop. The new package includes a typed `src/` tree, a pytest import check, a CI workflow, and project instructions in `AGENTS.md`, which a regular `CLAUDE.md` imports with `@AGENTS.md`. Commit the generated lockfile with the project. [Project layout](plugins/python/skills/conventions/project-layout/SKILL.md) · [Toolchain](plugins/python/skills/conventions/toolchain/SKILL.md)
 
 The scaffold declares the Python contributor plugin in both native project plugin sections. The generator reads the plugin list in the [tjentic marketplace](https://github.com/tjentic/marketplace) to select contributor plugins (`<name>@tjentic`) from the planned files, and installs its pinned repository standards workflow. It needs network access to fetch that list. CI checks selections again as the repository changes. [Repository setup](https://github.com/tjentic/plugin-template#set-up-a-repository)
 
