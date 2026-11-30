@@ -80,6 +80,9 @@ def _project_files(name: str, python: str, description: str | None) -> dict[Path
             raise ScaffoldError(
                 f"unknown field {error} in template {source}"
             ) from error
+    # A regular file imports AGENTS.md. A symlink becomes a plain file in a Windows
+    # checkout without symlink support, and Claude then reads no instructions.
+    rendered[Path("CLAUDE.md")] = "@AGENTS.md\n"
     rendered[Path("src", package, "__init__.py")] = ""
     rendered[Path("src", package, "py.typed")] = ""
     return rendered
@@ -117,7 +120,7 @@ def create(
     if project.exists() or project.is_symlink():
         raise ScaffoldError(f"project already exists: {project}")
     if dry_run:
-        for path in (*rendered, Path("CLAUDE.md")):
+        for path in rendered:
             print(project / path)
         return project
 
@@ -130,7 +133,6 @@ def create(
             output = staged / relative
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(text, encoding="utf-8", newline="\n")
-        (staged / "CLAUDE.md").symlink_to("AGENTS.md")
         try:
             _publish(staged, project)
         except FileExistsError as error:
