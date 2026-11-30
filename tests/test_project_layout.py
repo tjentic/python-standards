@@ -1,25 +1,27 @@
-import json
 from pathlib import Path
 
-from python_standards.project_layout import authored_files
+from repo_standards.plugin_layout import (
+    find_skills,
+    manifest_problems,
+    plugin_roots,
+    root_problems,
+)
 
-LOADER = "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py"
-# Tool and maintainer skills load when invoked. Every other skill is a convention.
-ON_REQUEST = {"check-standards", "new-project", "adopting-conventions"}
+ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_startup_delivers_every_convention_skill() -> None:
-    root = Path(__file__).resolve().parents[1]
-    skills = {
-        entry.parent.name
-        for entry in authored_files(root)
-        if entry.parts[0] == "skills" and entry.name == "SKILL.md"
-    }
-    assert {"domain-design", *ON_REQUEST} <= skills
-    manifest = json.loads((root / "hooks/hooks.json").read_text(encoding="utf-8"))
-    delivered: list[str] = []
-    for group in manifest["hooks"]["SessionStart"]:
-        for handler in group["hooks"]:
-            delivered.extend(handler["args"][handler["args"].index(LOADER) + 1 :])
-    assert sorted(delivered) == sorted(skills - ON_REQUEST)
-    assert not (root / "standards/convention").exists()
+def test_the_plugin_follows_the_canonical_publisher_layout() -> None:
+    assert root_problems(ROOT) == []
+    assert [plugin.name for plugin in plugin_roots(ROOT)] == ["python"]
+    skills, misplaced = find_skills(ROOT / "plugins/python")
+    assert misplaced == []
+    assert {skill.kind for skill in skills} == {"conventions"}
+    assert {"domain-design", "naming"} <= {skill.name for skill in skills}
+    assert manifest_problems(ROOT / "plugins/python", "python", ["conventions"]) == []
+
+
+def test_the_clients_load_no_session_start_hooks() -> None:
+    assert not (ROOT / "hooks").exists()
+    assert not (ROOT / "plugins/python/hooks").exists()
+    assert not list(ROOT.glob("**/.codex-plugin/hooks.json"))
+    assert not (ROOT / "standards/convention").exists()

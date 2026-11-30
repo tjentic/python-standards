@@ -34,7 +34,7 @@ verification gate and CI.
   ```
 
   Source: the uv, ruff, mypy and pytest docs. [bootstrap default]
-- The [project template](../../src/python_standards/templates/pyproject.toml.in) is the exact Ruff, mypy and pytest configuration.
+- The [project template](https://github.com/tjentic/python-standards/blob/main/src/python_standards/templates/pyproject.toml.in) is the exact Ruff, mypy and pytest configuration.
   mypy runs strict with `warn_unreachable`, `ignore-without-code` and `exhaustive-match` over source
   and tests. pytest runs strict with warnings as errors and network access disabled by pytest-socket.
   Source: ruff, mypy and pytest docs. [bootstrap default]
