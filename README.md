@@ -12,6 +12,7 @@ Each convention lives in full in the skill that applies it, so invoking the skil
 | [`python:code-excerpts`](plugins/python/skills/conventions/code-excerpts/SKILL.md) | Quoting Python in a written explanation |
 | [`python:dependency-selection`](plugins/python/skills/conventions/dependency-selection/SKILL.md) | Deciding whether to add a library and how to consume it |
 | [`python:dispatch`](plugins/python/skills/conventions/dispatch/SKILL.md) | Selecting an implementation by key or type |
+| [`python:design-checklist`](plugins/python/skills/conventions/design-checklist/SKILL.md) | What a Python design must decide: distribution, modules, types, exceptions, packages compared and tests |
 | [`python:domain-design`](plugins/python/skills/conventions/domain-design/SKILL.md) | Records, values, invariants and behavior |
 | [`python:enums`](plugins/python/skills/conventions/enums/SKILL.md) | Closed choices and the data carried by each member |
 | [`python:error-handling`](plugins/python/skills/conventions/error-handling/SKILL.md) | Exception types, propagation and cleanup |
