@@ -92,7 +92,9 @@ def test_scaffold_generates_installable_project(tmp_path: Path) -> None:
     policy["tool"]["pytest"]["testpaths"] = ["tests"]
     for tool in ("ruff", "mypy", "pytest"):
         assert metadata["tool"][tool] == policy["tool"][tool]
-    assert (project / "CLAUDE.md").readlink() == Path("AGENTS.md")
+    claude = project / "CLAUDE.md"
+    assert not claude.is_symlink()
+    assert claude.read_bytes() == b"@AGENTS.md\n"
     assert (project / ".python-version").read_text(encoding="utf-8") == "3.13\n"
     assert (project / "src/river_gauge/__init__.py").read_bytes() == b""
     assert "Measure the river level." in (project / "AGENTS.md").read_text(
@@ -191,15 +193,21 @@ def test_scaffold_refuses_existing_tree_and_missing_parent(tmp_path: Path) -> No
     assert not (tmp_path / "missing").exists()
 
 
-def test_scaffold_link_failure_leaves_destination_ready_to_retry(
+def test_scaffold_write_failure_leaves_destination_ready_to_retry(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    def refuse_symlink(path: Path, target: str) -> None:
-        raise OSError("symlinks unavailable")
+    write_text = Path.write_text
+
+    def refuse_claude(
+        path: Path, data: str, encoding: str | None = None, newline: str | None = None
+    ) -> int:
+        if path.name == "CLAUDE.md":
+            raise OSError("disk full")
+        return write_text(path, data, encoding=encoding, newline=newline)
 
     with monkeypatch.context() as patch:
-        patch.setattr(Path, "symlink_to", refuse_symlink)
+        patch.setattr(Path, "write_text", refuse_claude)
         assert generate(tmp_path, "--name", "retry") == 1
     assert list(tmp_path.iterdir()) == []
     assert generate(tmp_path, "--name", "retry") == 0
@@ -216,7 +224,7 @@ def test_scaffold_concurrent_creates_publish_once(tmp_path: Path) -> None:
         results = [pool.submit(new_project) for _ in range(2)]
         assert sorted(result.result(timeout=15) for result in results) == [0, 1]
     assert [path.name for path in tmp_path.iterdir()] == ["simultaneous"]
-    assert (tmp_path / "simultaneous/CLAUDE.md").readlink() == Path("AGENTS.md")
+    assert (tmp_path / "simultaneous/CLAUDE.md").read_bytes() == b"@AGENTS.md\n"
 
 
 @pytest.fixture
