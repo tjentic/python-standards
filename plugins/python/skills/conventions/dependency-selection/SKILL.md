@@ -13,7 +13,7 @@ not a catalogue: a library appears here only once Tommy standardises on it.
 - The baseline tooling is uv, ruff, mypy and pytest, all in the `dev` group; [build and tooling](../toolchain/SKILL.md) owns how they run.
   [bootstrap default]
 - Framework and domain libraries (web, HTTP clients, databases, browser automation, data and ML) are chosen per
-  project. One becomes a standard only through [recording a decision](../adopting-conventions/SKILL.md); a choice specific to one framework belongs with that framework.
+  project. One becomes a standard only through recording a decision with `dev:adopting-conventions`; a choice specific to one framework belongs with that framework.
 
 ## House
 

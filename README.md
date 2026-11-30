@@ -4,27 +4,27 @@ Use these conventions when writing or reviewing Python, run the source checker o
 
 ## Using the conventions
 
-Each convention lives in full in the skill that applies it, so invoking the skill loads the whole rule. Choose the skills that apply to the change. [Python skills](skills/)
+Each convention lives in full in the skill that applies it, so invoking the skill loads the whole rule. Choose the skills that apply to the change. [Python skills](plugins/python/skills/conventions/)
 
 | Skill | Use it for |
 | --- | --- |
-| [`python:code-style`](skills/code-style/SKILL.md) | Annotations, formatting, lint policy and idioms |
-| [`python:code-excerpts`](skills/code-excerpts/SKILL.md) | Quoting Python in a written explanation |
-| [`python:dependency-selection`](skills/dependency-selection/SKILL.md) | Deciding whether to add a library and how to consume it |
-| [`python:dispatch`](skills/dispatch/SKILL.md) | Selecting an implementation by key or type |
-| [`python:domain-design`](skills/domain-design/SKILL.md) | Records, values, invariants and behavior |
-| [`python:enums`](skills/enums/SKILL.md) | Closed choices and the data carried by each member |
-| [`python:error-handling`](skills/error-handling/SKILL.md) | Exception types, propagation and cleanup |
-| [`python:imports`](skills/imports/SKILL.md) | Consuming a package's public API |
-| [`python:modules-and-exports`](skills/modules-and-exports/SKILL.md) | Module boundaries, import namespaces and public names |
-| [`python:naming`](skills/naming/SKILL.md) | PEP 8 names and builtin shadowing |
-| [`python:project-layout`](skills/project-layout/SKILL.md) | Distribution roots, workspaces and executable entry points |
-| [`python:testing`](skills/testing/SKILL.md) | Test layout, fixtures, naming and isolation |
-| [`python:toolchain`](skills/toolchain/SKILL.md) | Python versions, build metadata, dependencies and CI checks |
+| [`python:code-style`](plugins/python/skills/conventions/code-style/SKILL.md) | Annotations, formatting, lint policy and idioms |
+| [`python:code-excerpts`](plugins/python/skills/conventions/code-excerpts/SKILL.md) | Quoting Python in a written explanation |
+| [`python:dependency-selection`](plugins/python/skills/conventions/dependency-selection/SKILL.md) | Deciding whether to add a library and how to consume it |
+| [`python:dispatch`](plugins/python/skills/conventions/dispatch/SKILL.md) | Selecting an implementation by key or type |
+| [`python:domain-design`](plugins/python/skills/conventions/domain-design/SKILL.md) | Records, values, invariants and behavior |
+| [`python:enums`](plugins/python/skills/conventions/enums/SKILL.md) | Closed choices and the data carried by each member |
+| [`python:error-handling`](plugins/python/skills/conventions/error-handling/SKILL.md) | Exception types, propagation and cleanup |
+| [`python:imports`](plugins/python/skills/conventions/imports/SKILL.md) | Consuming a package's public API |
+| [`python:modules-and-exports`](plugins/python/skills/conventions/modules-and-exports/SKILL.md) | Module boundaries, import namespaces and public names |
+| [`python:naming`](plugins/python/skills/conventions/naming/SKILL.md) | PEP 8 names and builtin shadowing |
+| [`python:project-layout`](plugins/python/skills/conventions/project-layout/SKILL.md) | Distribution roots, workspaces and executable entry points |
+| [`python:testing`](plugins/python/skills/conventions/testing/SKILL.md) | Test layout, fixtures, naming and isolation |
+| [`python:toolchain`](plugins/python/skills/conventions/toolchain/SKILL.md) | Python versions, build metadata, dependencies and CI checks |
 
 ### Load the conventions in an agent session
 
-Enable the `python` plugin for the project to load the full Python conventions on startup and resume. The bundled `SessionStart` hooks read the convention skills from the installed package using the packaged launcher and Python 3 on PATH. On Windows, Codex also uses the `pythonw` executable supplied with Python. They send the skills' text in groups that fit the native hook output limit.
+Enable the `python` plugin for the project. Both clients list each convention by its description and load the whole rule when the task matches it. The plugin lives at `plugins/python/`, and both manifests list its `skills/conventions/` folder. It has no hooks.
 
 This repository and projects created by `new-python-project` select
 `python@tjentic` in the native project settings. Every tjentic plugin comes
@@ -38,14 +38,12 @@ to merge the plugin and marketplace entries into the corresponding files.
   installation prompt. For manual setup, run `claude plugin marketplace add tjentic/marketplace`,
   then `claude plugin install python@tjentic --scope project` in the checkout.
 - **Codex.** Open a session in the trusted checkout. Codex reads the project's
-  marketplace and plugin declarations and fetches the package. Once it appears
-  in `/hooks`, review the Python hooks and start a fresh session. Project
-  adoption works with an empty user plugin list. If you previously installed
-  Python for your whole account, set `enabled = false` under
-  `[plugins."python@tjentic"]` in the user config for project-only use.
+  marketplace and plugin declarations and fetches the package. Start a fresh
+  session. Project adoption works with an empty user plugin list. If you
+  previously installed Python for your whole account, set `enabled = false`
+  under `[plugins."python@tjentic"]` in the user config for project-only use.
   For a manual install, run `codex plugin marketplace add tjentic/marketplace`
   then `codex plugin add python@tjentic`.
-  If a marketplace refresh marks a hook as modified, review the new package.
 
 New plugins are registered in
 [`plugins.toml`](https://github.com/tjentic/marketplace/blob/main/plugins.toml)
@@ -57,6 +55,16 @@ When upgrading from the old per-repository marketplace (`python@tjentic-python`)
 
 The marketplace pins the commit each client installs, and a merge to `main` here moves that pin. Give the plugin a version and a Git tag when making a release. The Python distribution uses a fixed development version for building the terminal tools.
 
+## Labels
+
+The conventions preserve the origin of a rule with three labels.
+
+| Label | Meaning |
+| --- | --- |
+| `ecosystem` | Established Python practice, supported by a cited source such as a PEP or the Python documentation. |
+| `bootstrap default` | A choice the maintainer adopted among reasonable alternatives. The original baseline was adopted on 17 October 2026. |
+| `house` | A maintainer decision grounded in project experience. |
+
 ## Terminal tools
 
 Install the commands from this checkout with uv.
@@ -67,12 +75,55 @@ uv tool install .
 
 | Command | Use it for |
 | --- | --- |
-| [check-python-standards](skills/check-standards/SKILL.md) (`python:check-standards`) | Check an existing project and report source or layout findings. |
-| [new-python-project](skills/new-project/SKILL.md) (`python:new-project`) | Preview or create a typed Python package with tests and CI. |
+| `check-python-standards` | Check an existing project and report source or layout findings. |
+| `new-python-project` | Preview or create a typed Python package with tests and CI. |
+
+### check-python-standards
+
+Run the installed command from the project you want to check. It reports mechanical source and layout findings with their paths and rule IDs.
+
+```sh
+check-python-standards --root .
+check-python-standards --root . src/example/parsing.py
+```
+
+An explicit file path filters reported source findings. The checker still reads the project's import graph so it can detect cycles involving other files. Run the project's own Ruff, mypy and pytest checks alongside it. [Toolchain convention](plugins/python/skills/conventions/toolchain/SKILL.md)
+
+| Exit code | Outcome |
+| --- | --- |
+| 0 | Clean check |
+| 1 | Findings to review |
+| 2 | Command or operational error |
+
+An existing violation can have an exception in the project's `pyproject.toml`. Supply the exact relative path, rule and reason. A full check reports a stale exception after the violation is fixed.
+
+```toml
+[[tool.python-standards.exceptions]]
+path = "legacy/reader.py"
+rule = "PY009"
+reason = "The currently deployed host imports this script for registration."
+```
+
+### new-python-project
+
+Run the installed command from an existing parent directory. Preview the files first, then create the project.
+
+```sh
+new-python-project --destination . --name demo-tool --python 3.12 --dry-run
+new-python-project --destination . --name demo-tool --python 3.12
+cd demo-tool
+uv sync
+```
+
+The command creates a new directory. An existing destination with the requested project name causes creation to stop. The new package includes a typed `src/` tree, a pytest import check, a CI workflow, and project instructions in `AGENTS.md`, which a regular `CLAUDE.md` imports with `@AGENTS.md`. Commit the generated lockfile with the project. [Project layout](plugins/python/skills/conventions/project-layout/SKILL.md) · [Toolchain](plugins/python/skills/conventions/toolchain/SKILL.md)
+
+The scaffold declares the Python contributor plugin in both native project plugin sections. The generator reads the plugin list in the [tjentic marketplace](https://github.com/tjentic/marketplace) to select contributor plugins (`<name>@tjentic`) from the planned files, and installs its pinned repository standards workflow. It needs network access to fetch that list. CI checks selections again as the repository changes. [Repository setup](https://github.com/tjentic/plugin-template#set-up-a-repository)
+
+Repeat `--select PLUGIN` to add a plugin that no planned file selects, using its plain name from the marketplace, such as `--select learning`.
 
 ## Contributing and learning
 
-Maintainers use the [adopting conventions skill](skills/adopting-conventions/SKILL.md) to evaluate proposed house rules. For a sequence of Python topics and practical examples, follow the [learning path](standards/guide/learning-path.md).
+To propose or change a shared convention, use the `dev:adopting-conventions` skill from [dev-standards](https://github.com/tjentic/dev-standards). Record an accepted rule in the convention skill that owns the subject. For a sequence of Python topics and practical examples, follow the [learning path](standards/guide/learning-path.md).
 
 ## Development checks
 
@@ -84,7 +135,3 @@ uv run --locked mypy
 uv run --locked pytest
 uv run --locked check-python-standards --root .
 ```
-
-## Updating plugin hooks
-
-Edit the shared command registrations in `hooks/hooks.json`. The generated Codex configuration and its Windows helper live together in `.codex-plugin/`. From the `plugin-tools` checkout at the revision pinned in CI, run `python bundle.py /path/to/this-plugin` and commit the generated bundle. CI checks the launcher and both native manifests against that revision.
