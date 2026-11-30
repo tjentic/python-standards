@@ -1,11 +1,11 @@
 ---
 name: code-style
-description: Use when writing or reviewing Python syntax, idioms, names, type annotations, formatting or lint suppressions.
+description: Use when writing or reviewing Python syntax, idioms, type annotations, formatting or lint suppressions.
 ---
 
 # Python code style
 
-Owns syntax and idioms, naming, annotation style, formatting and lint policy. [imports](../imports/SKILL.md) owns imports.
+Owns syntax and idioms, annotation style, formatting and lint policy. [imports](../imports/SKILL.md) owns imports.
 
 ## Baseline
 
@@ -15,13 +15,6 @@ Owns syntax and idioms, naming, annotation style, formatting and lint policy. [i
   Source: ruff formatter docs. [ecosystem]
 - The ruff rule set [build and tooling](../toolchain/SKILL.md) configures is the lint policy. A suppression names its rule
   (`# noqa: B008`), never a bare `# noqa`. Enforced by Ruff `PGH004`. Source: ruff docs. [bootstrap default]
-
-### Naming
-
-- PEP 8 names: `snake_case` functions, variables and modules; `PascalCase` classes with acronyms capitalised
-  (`HTTPClient`); `UPPER_CASE` module constants. [modules](../modules-and-exports/SKILL.md) owns public/internal visibility.
-  Enforced by ruff `N`. Source: PEP 8. [ecosystem]
-- Names do not shadow builtins (`id`, `type`, `list`, `input`). Enforced by ruff `A`. Source: PEP 8. [ecosystem]
 
 ### Annotations
 
