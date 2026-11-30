@@ -8,7 +8,7 @@ Each convention lives in full in the skill that applies it, so invoking the skil
 
 | Skill | Use it for |
 | --- | --- |
-| [`python:code-style`](skills/code-style/SKILL.md) | Naming, annotations, formatting and idioms |
+| [`python:code-style`](skills/code-style/SKILL.md) | Annotations, formatting, lint policy and idioms |
 | [`python:code-excerpts`](skills/code-excerpts/SKILL.md) | Quoting Python in a written explanation |
 | [`python:dependency-selection`](skills/dependency-selection/SKILL.md) | Deciding whether to add a library and how to consume it |
 | [`python:dispatch`](skills/dispatch/SKILL.md) | Selecting an implementation by key or type |
@@ -17,6 +17,7 @@ Each convention lives in full in the skill that applies it, so invoking the skil
 | [`python:error-handling`](skills/error-handling/SKILL.md) | Exception types, propagation and cleanup |
 | [`python:imports`](skills/imports/SKILL.md) | Consuming a package's public API |
 | [`python:modules-and-exports`](skills/modules-and-exports/SKILL.md) | Module boundaries, import namespaces and public names |
+| [`python:naming`](skills/naming/SKILL.md) | PEP 8 names and builtin shadowing |
 | [`python:project-layout`](skills/project-layout/SKILL.md) | Distribution roots, workspaces and executable entry points |
 | [`python:testing`](skills/testing/SKILL.md) | Test layout, fixtures, naming and isolation |
 | [`python:toolchain`](skills/toolchain/SKILL.md) | Python versions, build metadata, dependencies and CI checks |

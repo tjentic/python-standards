@@ -5,7 +5,7 @@ Use the change you are working on to pick a topic. The suggested sequence builds
 1. Start with built-in types, truthiness, mutability and identity. Trace what changes when two names refer to the same list.
 2. Follow arguments through a function. Compare positional arguments, keywords, defaults, `*args` and `**kwargs`.
 3. Model a value used by the project. Decide what belongs on a dataclass, an enum or a protocol. [Domain design](../../skills/domain-design/SKILL.md) · [Enums](../../skills/enums/SKILL.md) · [Dispatch](../../skills/dispatch/SKILL.md)
-4. Follow a type annotation through a caller and the implementation. Use a mypy diagnostic to identify an assumption about the value. [Code style](../../skills/code-style/SKILL.md)
+4. Follow a type annotation through a caller and the implementation. Use a mypy diagnostic to identify an assumption about the value. [Code style](../../skills/code-style/SKILL.md) · [Naming](../../skills/naming/SKILL.md)
 5. Trace an exception and the cleanup performed by a context manager. [Error handling](../../skills/error-handling/SKILL.md)
 6. Follow iteration through a comprehension or generator. Identify when the work runs and how many times each input can be consumed.
 7. Trace a public import back to its installed package and distribution. Use an actual source tree to see where its imports, exports and entry points live. [Project layout](../../skills/project-layout/SKILL.md) · [Modules and exports](../../skills/modules-and-exports/SKILL.md) · [Imports](../../skills/imports/SKILL.md)
