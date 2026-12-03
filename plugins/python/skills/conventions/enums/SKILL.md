@@ -5,31 +5,12 @@ description: Use when defining or handling a closed set of choices in Python, or
 
 # Python enums
 
-Owns how a closed set of choices is defined and handled. Choosing
-behaviour per member belongs to [dispatch](../dispatch/SKILL.md).
+[dispatch](../dispatch/SKILL.md) owns choosing behaviour per member.
 
-## Baseline
-
-- A closed set of choices is an `enum.Enum` (`StrEnum` when the value must be a string), never loose string
-  constants. Code that handles every member ends in `assert_never`. Enforced by mypy `exhaustive-match`.
-  Source: enum
-  docs; typing docs, `assert_never`. [ecosystem]
-- Parse a serialized enum value with `EnumType(raw_value)` and write the declared value with
-  `member.value`. Use `str(member)` when an API requires a plain string from a `StrEnum` member.
-  Keep the enum member inside the domain and perform the built-in conversion at the boundary.
-  [Python enum reference](https://docs.python.org/3/library/enum.html#enum.StrEnum) [ecosystem]
-
-## House
-
-- Data that differs per member lives on the member, assigned in the enum's `__init__`, never in a parallel
-  dict or an `if` on the member. Enforced for identifiable enum keys by `PY013`. [house]
-- Model the stable vocabulary as an enum when an external service adds and changes records at runtime.
-  For example, a model-family enum expresses a closed set of choices. The provider supplies the concrete
-  versioned identifier when the application resolves that choice. [house]
-
-A member then carries everything that varies with it, so adding a member is one edit. Tommy adopted
-this on 26 October 2026 while separating the Claude Code and Codex integrations.
-[enum HOWTO, Planet example](https://docs.python.org/3/howto/enum.html#planet).
+- A closed set of choices is an `enum.Enum` (`StrEnum` when the value must be a string). Code that handles every member ends in `assert_never`.
+- Parse a serialized value with `EnumType(raw_value)` and write it with `member.value`; use `str(member)` when an API requires a plain string from a `StrEnum` member. The member stays inside the domain and the conversion happens at the boundary.
+- Data that differs per member lives on the member, assigned in the enum's `__init__`.
+- When an external service adds and changes records at runtime, model the stable vocabulary as an enum (a model-family enum, say) and let the provider supply the concrete versioned identifier when the application resolves the choice.
 
 ```python
 from enum import Enum
@@ -57,4 +38,4 @@ class Host(Enum):
 
 ## Check
 
-For a closed set of choices, check that it is an `enum.Enum` or `StrEnum` handled exhaustively with `assert_never`, that serialized values convert only at the boundary, and that per-member data lives on the member.
+Check that each closed set is an enum, per-member data sits on the member and every match ends in `assert_never`.

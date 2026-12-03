@@ -5,39 +5,13 @@ description: Use when writing or changing a Python import, or a public API that 
 
 # Python imports
 
-Owns how callers consume Python modules and packages. [modules](../modules-and-exports/SKILL.md) owns namespace and API design;
-[libraries](../dependency-selection/SKILL.md) owns dependency selection; [build and tooling](../toolchain/SKILL.md) owns declarations and runtime delivery.
+[modules](../modules-and-exports/SKILL.md) owns namespace and API design; [libraries](../dependency-selection/SKILL.md) owns dependency selection; [build and tooling](../toolchain/SKILL.md) owns declarations and runtime delivery.
 
-## Baseline
-
-- Use absolute package-qualified imports at the top of the module, grouped into standard library,
-  third-party and first-party imports and sorted by ruff `I`. No wildcard imports. Source: PEP 8;
-  ruff import rules. [bootstrap default]
-- Import from the public API the package exposes. Use `import package.module` when callers benefit from
-  that module's namespace, or `from package import public_name` for an explicit public export. An alias
-  clarifies an actual name collision or follows an established library convention; it does not conceal
-  the dependency's owner. Enforced by Ruff `PLC2701`, `ICN001`.
-  Source: Python tutorial, "Modules"; PEP 8 interfaces. [bootstrap default]
-- Keep runtime dependencies directed towards lower-level responsibilities. Resolve a cycle by moving
-  the shared contract or behaviour to its real owner and updating both callers. Do not move a runtime
-  import into a function merely to hide the cycle. An annotation-only dependency may use
-  `TYPE_CHECKING` with postponed annotations when it is not needed for runtime evaluation.
-  Cycles enforced by `PY010`; declared layers by import-linter. Source: Python FAQ, "How can I have modules that mutually import each other?"; typing specification.
-  [bootstrap default]
-- Use `python -m package.module` or an installed entry point when execution requires package context.
-  Running a nested source file directly is not a substitute for installing its distribution.
-  Source: Python docs, `__main__`; Packaging User Guide, src layout. [ecosystem]
-
-## House
-
-- A cross-repository import consumes an installed dependency, following [libraries](../dependency-selection/SKILL.md) and
-  [build and tooling](../toolchain/SKILL.md). Diagnose a missing import in the interpreter that actually runs the entry point:
-  check the declared distribution, resolved dependency and delivered package. Do not compensate by
-  finding a sibling checkout, adding that checkout to `sys.path`/`PYTHONPATH`, or loading its source
-  through `spec_from_file_location`. A documented host adapter can establish its shipped bundle's
-  package root; that is not permission to discover other repositories on the machine.
-  Enforced by Ruff `TID251`.
-  Why: import success must not depend on a developer's folder layout. Tommy, 2026-10-27. [house]
+- Use absolute package-qualified imports at the top of the module, grouped into standard library, third-party and first-party and sorted by ruff `I`; import names explicitly.
+- Import from the public API the package exposes: `import package.module` when callers benefit from that module's namespace, or `from package import public_name` for an explicit export. An alias resolves a real name collision or follows an established library convention.
+- Runtime dependencies point towards lower-level responsibilities. Resolve a cycle by moving the shared contract or behaviour to its real owner and updating both callers. A runtime import moved into a function to hide a cycle is still a cycle; only an annotation-only dependency may use `TYPE_CHECKING` with postponed annotations.
+- Run `python -m package.module` or an installed entry point when execution requires package context; running a nested source file directly does not substitute for installing its distribution.
+- A cross-repository import consumes an installed dependency, following [libraries](../dependency-selection/SKILL.md) and [build and tooling](../toolchain/SKILL.md). Diagnose a missing import in the interpreter that runs the entry point: check the declared distribution, resolved dependency and delivered package. Fix it in the declaration or delivery, never by finding a sibling checkout, adding it to `sys.path`/`PYTHONPATH` or loading its source through `spec_from_file_location`. A documented host adapter can establish its shipped bundle's package root.
 
 ```python
 # Consumer: distribution acme-cli is declared and installed by build and tooling.
@@ -55,10 +29,6 @@ Repair: correct that launcher's dependency declaration or package delivery, then
 Verify: the hook succeeds with the producer checkout unavailable on Windows and Linux.
 ```
 
-References: [Python import system](https://docs.python.org/3/reference/import.html),
-[PEP 8 imports](https://peps.python.org/pep-0008/#imports),
-[Python package execution](https://docs.python.org/3/library/__main__.html).
-
 ## Check
 
-For an import or public API change, trace which distribution owns the module and which installed names its callers consume. [Modules and exports](../modules-and-exports/SKILL.md)
+Check which distribution owns the imported module and which installed names its callers consume. [Modules and exports](../modules-and-exports/SKILL.md)
