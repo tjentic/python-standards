@@ -5,6 +5,8 @@ description: Use when writing or reviewing Python syntax, idioms, type annotatio
 
 # Python code style
 
+Owns syntax and idioms, annotation style, formatting and lint policy.
+
 [imports](../imports/SKILL.md) owns imports.
 
 ## Formatting and lint

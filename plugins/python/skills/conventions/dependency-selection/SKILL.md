@@ -5,6 +5,8 @@ description: Use before writing general-purpose Python code, when deciding wheth
 
 # Python dependency selection
 
+Owns when to take a dependency and which libraries are chosen.
+
 - The baseline tooling is uv, ruff, mypy and pytest, all in the `dev` group; [build and tooling](../toolchain/SKILL.md) owns how they run.
 - Framework and domain libraries (web, HTTP clients, databases, browser automation, data and ML) are chosen per project. One becomes a standard through a decision recorded with `dev:adopting-conventions`; a choice specific to one framework belongs with that framework.
 - Search PyPI before writing general-purpose code: a class, decorator, parser, encoder, conversion, retry loop or algorithm that another project would need unchanged. A dependency is not a cost to minimise; reinvented code is. Write it yourself only when the survey finds no package that does the job the way the project needs, and say so in the change.

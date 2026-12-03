@@ -5,6 +5,8 @@ description: Use when choosing Python versions, editing pyproject.toml metadata 
 
 # Python toolchain
 
+Owns the toolchain, the Python version policy, `pyproject.toml` metadata, dependency declarations, the verification gate and CI.
+
 - uv is the only tool for installing Python, creating environments, adding and locking dependencies, running commands and building; pip, pip-tools, Poetry, Pipenv, conda and `requirements*.txt` have no place in the workflow.
 - All metadata and tool configuration lives in `pyproject.toml`, so `setup.py`, `setup.cfg`, `tox.ini`, `pytest.ini`, `mypy.ini` and `ruff.toml` do not exist.
 - The build backend is `uv_build`, as `uv init --package` writes it.

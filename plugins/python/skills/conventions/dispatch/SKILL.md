@@ -5,6 +5,8 @@ description: Use when Python code selects an implementation or behavior by a key
 
 # Python dispatch
 
+Owns how behaviour is chosen by a key.
+
 [enums](../enums/SKILL.md) owns defining the key.
 
 - Behaviour chosen by the type of a value uses `functools.singledispatch` (or `singledispatchmethod`).

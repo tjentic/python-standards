@@ -5,6 +5,8 @@ description: Use when quoting Python source in a review, explanation or other wr
 
 # Python code excerpts
 
+Owns how Python is quoted in an explanation.
+
 Quote each file in its own top-level `python` block, outside any list item, under a `path:line` line. Copy the code verbatim and replace imports, logging setup, argument parsing and other lines the point does not need with `...`.
 
 `src/billing/invoice.py:42`

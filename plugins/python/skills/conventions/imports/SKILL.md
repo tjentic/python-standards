@@ -5,6 +5,8 @@ description: Use when writing or changing a Python import, or a public API that 
 
 # Python imports
 
+Owns how callers consume Python modules and packages.
+
 [modules](../modules-and-exports/SKILL.md) owns namespace and API design; [libraries](../dependency-selection/SKILL.md) owns dependency selection; [build and tooling](../toolchain/SKILL.md) owns declarations and runtime delivery.
 
 - Use absolute package-qualified imports at the top of the module, grouped into standard library, third-party and first-party and sorted by ruff `I`; import names explicitly.

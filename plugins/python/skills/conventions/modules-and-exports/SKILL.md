@@ -5,6 +5,8 @@ description: Use when dividing Python code into modules and packages, naming the
 
 # Python modules and exports
 
+Owns how our code is divided into named modules and packages and what each exposes.
+
 [project structure](../project-layout/SKILL.md) owns distribution roots and source/test folders; [build and tooling](../toolchain/SKILL.md) owns building and delivering packages.
 
 - A module is a Python file; a package groups modules under a qualified name; a distribution is the installable artifact and can contain a package hierarchy. Adding a module needs no new distribution.
