@@ -56,16 +56,6 @@ When upgrading from the old per-repository marketplace (`python@tjentic-python`)
 
 The marketplace pins the commit each client installs, and a merge to `main` here moves that pin. Give the plugin a version and a Git tag when making a release. The Python distribution uses a fixed development version for building the terminal tools.
 
-## Labels
-
-The conventions preserve the origin of a rule with three labels.
-
-| Label | Meaning |
-| --- | --- |
-| `ecosystem` | Established Python practice, supported by a cited source such as a PEP or the Python documentation. |
-| `bootstrap default` | A choice the maintainer adopted among reasonable alternatives. The original baseline was adopted on 17 October 2026. |
-| `house` | A maintainer decision grounded in project experience. |
-
 ## Terminal tools
 
 Install the commands from this checkout with uv.
@@ -104,6 +94,31 @@ path = "legacy/reader.py"
 rule = "PY009"
 reason = "The currently deployed host imports this script for registration."
 ```
+
+### Checker codes
+
+Each finding carries the code of the rule it enforces.
+
+| Code | Rule | Skill |
+| --- | --- | --- |
+| PY000 | A configured exception names an exact authored file, rule and reason and still applies | [Toolchain](plugins/python/skills/conventions/toolchain/SKILL.md) |
+| PY001 | A comprehension has one generator | [Code style](plugins/python/skills/conventions/code-style/SKILL.md) |
+| PY002 | A package project keeps its code under `src/` | [Project layout](plugins/python/skills/conventions/project-layout/SKILL.md) |
+| PY003 | A package ships `py.typed` | [Project layout](plugins/python/skills/conventions/project-layout/SKILL.md) |
+| PY004 | The distribution name matches the import package | [Project layout](plugins/python/skills/conventions/project-layout/SKILL.md) |
+| PY005 | A standalone script project sets `tool.uv.package = false` | [Project layout](plugins/python/skills/conventions/project-layout/SKILL.md) |
+| PY006 | A nested library lives in `packages/<distribution-name>` | [Project layout](plugins/python/skills/conventions/project-layout/SKILL.md) |
+| PY007 | A module is named for its responsibility | [Modules and exports](plugins/python/skills/conventions/modules-and-exports/SKILL.md) |
+| PY008 | `__init__.py` only exports public names | [Modules and exports](plugins/python/skills/conventions/modules-and-exports/SKILL.md) |
+| PY009 | Importing a module does no I/O and reads no environment | [Modules and exports](plugins/python/skills/conventions/modules-and-exports/SKILL.md) |
+| PY010 | Imports form no cycle | [Imports](plugins/python/skills/conventions/imports/SKILL.md) |
+| PY011 | A package's exceptions share one `<Package>Error` root | [Error handling](plugins/python/skills/conventions/error-handling/SKILL.md) |
+| PY012 | Cleanup is explicit, never `__del__` | [Error handling](plugins/python/skills/conventions/error-handling/SKILL.md) |
+| PY013 | Enum data lives on the enum member | [Enums](plugins/python/skills/conventions/enums/SKILL.md) |
+| PY014 | Tests are not a package and each mirrors a source module | [Testing](plugins/python/skills/conventions/testing/SKILL.md) |
+| PY015 | A class of only static methods is module functions | [Domain design](plugins/python/skills/conventions/domain-design/SKILL.md) |
+| PY016 | Only an entry-point `main()` touches process state | [Project layout](plugins/python/skills/conventions/project-layout/SKILL.md) |
+| PY017 | Tests control the clock | [Testing](plugins/python/skills/conventions/testing/SKILL.md) |
 
 ### new-python-project
 
