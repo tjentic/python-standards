@@ -2,7 +2,7 @@
 name = "python-standards"
 version = "0.0.0.dev0"
 description = "Python engineering standards, source checks and a project scaffolder"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 readme = "README.md"
 dependencies = ["tjentic-plugin-template @ git+https://github.com/tjentic/plugin-template.git@ed94151906bfeb98a80dbb0bf951648f3c3800f2"]
 
