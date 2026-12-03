@@ -12,7 +12,7 @@ description: Use when defining, raising, catching or propagating Python exceptio
 - A built-in exception keeps its standard meaning (`ValueError` for a bad value, `TypeError`, `KeyError`, `NotImplementedError`).
 - Failure is raised. A `None` return means only that absence is a normal outcome (`find`, `get`).
 - `assert` states an invariant that holds unless the code is wrong; input validation uses exceptions.
-- Cleanup is a `with` block or `try`/`finally`.
+- Cleanup is a `with` block or `try`/`finally`; `__del__` never does cleanup.
 - An entry point catches the package's base error to print one message and exit non-zero; anything else propagates with its traceback.
 
 ```python

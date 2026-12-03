@@ -10,7 +10,7 @@ description: Use when writing or reviewing the design of a Python change, to che
 ## Structure
 
 - **Distribution.** Say whether the change lives in the existing distribution, a new one, or a workspace member. A new distribution or workspace needs a concrete reason, such as an independently consumed library or a separate deployable. [project layout](../project-layout/SKILL.md) · [modules and exports](../modules-and-exports/SKILL.md)
-- **Modules.** List each new module and package with one sentence on what it owns, named for its responsibility and grouped below the owner-qualified import root. [modules and exports](../modules-and-exports/SKILL.md)
+- **Modules.** List each new module and package with one sentence on what it owns, named for its responsibility and grouped below the owner-qualified import root. Say whether any module is a `utils`, `helpers`, `common` or `misc` bucket and rename it for its responsibility. [modules and exports](../modules-and-exports/SKILL.md)
 - **Public API.** List the names each package exposes, as its `__all__` would; the rest take a leading underscore. [modules and exports](../modules-and-exports/SKILL.md)
 - **Entry point and I/O.** Say where the program starts and what it reads from the process: arguments, environment, configuration, the clock. Say whether any other module reads them or does I/O on import. [project layout](../project-layout/SKILL.md) · [modules and exports](../modules-and-exports/SKILL.md)
 - **Dependency direction.** Say which module depends on which, lower-level first, where a cycle could arise and which module owns the shared contract that removes it. [imports](../imports/SKILL.md)
