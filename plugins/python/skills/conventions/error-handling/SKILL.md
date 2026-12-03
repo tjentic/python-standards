@@ -7,22 +7,15 @@ description: Use when defining, raising, catching or propagating Python exceptio
 
 Owns exception types, raising, catching, propagation and cleanup.
 
-- Catch the narrowest exception the handler can deal with (name the type), and handle every caught exception. `except Exception` appears only at an entry point or a boundary that reports and carries on.
-- Translate an exception with `raise NewError(...) from error`, or rethrow with a bare `raise`.
-- A `try` body holds only the statement that can raise; the success path goes in `else`.
-- A package's own failures are exceptions named `...Error`, defined in the module that raises them and rooted at one `<Package>Error(Exception)` base.
-- A built-in exception keeps its standard meaning (`ValueError` for a bad value, `TypeError`, `KeyError`, `NotImplementedError`).
-- Failure is raised. A `None` return means only that absence is a normal outcome (`find`, `get`).
-- `assert` states an invariant that holds unless the code is wrong; input validation uses exceptions.
-- Cleanup is a `with` block or `try`/`finally`; `__del__` never does cleanup.
-- An entry point catches the package's base error to print one message and exit non-zero; anything else propagates with its traceback.
-
-```python
-try:
-    parse(value)
-except ValueError as error:
-    raise InputError("invalid input") from error
-```
+- Catch the narrowest named exception the handler can deal with, and handle every one caught. Catch `Exception` only at an entry point or a boundary that reports and carries on.
+- Translate with `raise NewError(...) from error`, or rethrow with a bare `raise`.
+- Keep only the raising statement in a `try` body; put the success path in `else`.
+- Name a package's own failures `...Error`, define each in the module that raises it, and root them at one `<Package>Error(Exception)` base.
+- Use built-in exceptions for their standard meaning (`ValueError` for a bad value, `TypeError`, `KeyError`, `NotImplementedError`).
+- Raise on failure. Return `None` only where absence is a normal outcome (`find`, `get`).
+- Use `assert` for an invariant that holds unless the code is wrong, and exceptions for input validation.
+- Clean up in a `with` block or `try`/`finally`, never `__del__`.
+- In an entry point, catch the package's base error to print one message and exit non-zero; let anything else propagate with its traceback.
 
 ## Check
 

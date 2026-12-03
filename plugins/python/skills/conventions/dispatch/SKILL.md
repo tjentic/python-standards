@@ -9,20 +9,11 @@ Owns how behaviour is chosen by a key.
 
 [enums](../enums/SKILL.md) owns defining the key.
 
-- Behaviour chosen by the type of a value uses `functools.singledispatch` (or `singledispatchmethod`).
-- Behaviour that differs per member of a closed key lives in one module (or function) per member with identical function names, typed by a `Protocol`.
-- A dispatch table, `Mapping[Key, Protocol]`, selects the implementation once at the entry point. Code below it receives the selected implementation and compares the key no further; the table holds the implementations themselves.
+- Choose behaviour by a value's type with `functools.singledispatch` or `singledispatchmethod`.
+- Put behaviour that differs per member of a closed key in one module or function per member, with identical function names, typed by a `Protocol`.
+- Select the implementation once, at the entry point, from a dispatch table `Mapping[Key, Protocol]` holding the implementations themselves. Pass the selected implementation down; code below compares the key no further.
 
 ```python
-from collections.abc import Mapping
-from pathlib import Path
-from typing import Protocol
-
-import claude.plugins
-import codex.plugins
-from host import Host
-
-
 class Plugins(Protocol):
     def refresh(self, project: Path) -> list[str]: ...
 
