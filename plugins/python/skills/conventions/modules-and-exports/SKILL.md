@@ -7,29 +7,22 @@ description: Use when dividing Python code into modules and packages, naming the
 
 Owns how our code is divided into named modules and packages and what each exposes.
 
-[project structure](../project-layout/SKILL.md) owns distribution roots and source/test folders; [build and tooling](../toolchain/SKILL.md) owns building and delivering packages.
+[project layout](../project-layout/SKILL.md) owns distribution roots and source and test folders; [toolchain](../toolchain/SKILL.md) owns building and delivering packages.
 
-- A module is a Python file; a package groups modules under a qualified name; a distribution is the installable artifact and can contain a package hierarchy. Adding a module needs no new distribution.
-- Name a module for its responsibility (`retry`, `paths`; a bucket name such as `utils`, `helpers`, `common` or `misc` says nothing). Group related modules into a capability subpackage when the subject needs several modules or its own public API; keep cohesive code together rather than one file per function or class.
-- Regular packages contain `__init__.py`, empty or explicitly re-exporting the package's public names and listing them in `__all__`. It runs no setup and does not collect every descendant's symbols.
-- Public names are the supported consumer API. Internal names and modules take a leading underscore.
-- Importing a module defines functions, types and constants without I/O, network access, environment reads into globals or logging configuration. Entry points obtain process state and pass values into the implementation.
-- Native namespace packages are for independently installed distributions that deliberately contribute portions of one import namespace. Every contributor omits `__init__.py` at the shared level; owned regular subpackages keep theirs. Nested folders alone do not need one.
-- A reusable library has an owner-qualified import root with capabilities below it (`acme_cli.paths.search`), not unrelated top-level `paths` and `search` modules or a distribution per helper. A small cohesive module stays a file until a real boundary warrants a subpackage.
-- Shared behaviour has one authored implementation in its responsible repository. Put its API in that owner's package, migrate consumers through [imports](../imports/SKILL.md), and remove the superseded implementations in the same cutover.
+- A module is a file, a package groups modules under a qualified name, and a distribution is the installable artifact holding a package hierarchy. Add a module without a new distribution.
+- Name a module for its responsibility (`retry`, `paths`), not a bucket such as `utils`, `helpers`, `common` or `misc`. Group related modules into a capability subpackage when the subject needs several modules or its own public API; keep cohesive code together rather than one file per function or class.
+- Give a regular package an `__init__.py` that is empty or explicitly re-exports the package's public names, listed in `__all__`, and does nothing else.
+- Public names are the supported consumer API; give internal names and modules a leading underscore.
+- Make importing a module only define functions, types and constants, with no I/O, network access, environment reads into globals or logging configuration. Entry points read process state and pass values in.
+- Use a native namespace package only for independently installed distributions that deliberately share one import namespace: each contributor omits `__init__.py` at the shared level and keeps it in its owned regular subpackages.
+- Give a reusable library an owner-qualified import root with capabilities below it (`acme_cli.paths.search`), not unrelated top-level modules or a distribution per helper. Keep a small cohesive module a file until a real boundary warrants a subpackage.
+- Give shared behaviour one implementation, in its owning repository's package. Migrate consumers through [imports](../imports/SKILL.md) and remove the superseded implementations in the same cutover.
 
 ```text
-packages/acme-cli/                 # one installable distribution owned by CLI
-  pyproject.toml
-  src/acme_cli/
-    __init__.py
-    py.typed
-    paths/
-      __init__.py                 # explicit public path API
-      search.py                   # executable-search behaviour
-      _validation.py              # internal path checks, when needed
-  tests/
-    paths/test_search.py
+src/acme_cli/paths/
+  __init__.py      # public: prepend
+  search.py        # executable search
+  _validation.py   # internal
 ```
 
 ```python
@@ -37,9 +30,6 @@ packages/acme-cli/                 # one installable distribution owned by CLI
 from acme_cli.paths.search import prepend
 
 __all__ = ["prepend"]
-
-# Another package consumes the public capability, not _validation.py.
-from acme_cli.paths import prepend
 ```
 
 ## Check

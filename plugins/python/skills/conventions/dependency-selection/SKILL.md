@@ -7,23 +7,15 @@ description: Use before writing general-purpose Python code, when deciding wheth
 
 Owns when to take a dependency and which libraries are chosen.
 
-- The baseline tooling is uv, ruff, mypy and pytest, all in the `dev` group; [build and tooling](../toolchain/SKILL.md) owns how they run.
-- Framework and domain libraries (web, HTTP clients, databases, browser automation, data and ML) are chosen per project. One becomes a standard through a decision recorded with `dev:adopting-conventions`; a choice specific to one framework belongs with that framework.
-- Search PyPI before writing general-purpose code: a class, decorator, parser, encoder, conversion, retry loop or algorithm that another project would need unchanged. A dependency is not a cost to minimise; reinvented code is. Write it yourself only when the survey finds no package that does the job the way the project needs, and say so in the change.
-- Survey the candidates before choosing. Choose the actively maintained one, with a recent release and recent commits, and among those the most widely depended on. Name the candidates compared in the change description.
-- Hand-written code in a convention does not override these rules. When a maintained package provides it, use the package and propose correcting the convention. In review, hand-written general-purpose code that a maintained package provides is a finding; name the package.
-- Prefer a dependency with type information (`py.typed` or a stub package). An untyped dependency needs a recorded reason and a narrow typed boundary; keep strict mypy elsewhere and test data conversion and relevant failure paths. [style](../code-style/SKILL.md) owns `Any`, casts and specific ignores.
-- Consume an external implementation as a managed package dependency. Prefer a published release; when unreleased code is needed, pin the Git source to a full immutable commit. [build and tooling](../toolchain/SKILL.md) owns uv, declarations and the lockfile. Fork when upstream changes are necessary; copying or nesting a repository, or using a submodule, needs a concrete reason beyond consuming the package.
-- Keep external data and exceptions behind a narrow application boundary that exposes the types and errors its callers need, with only the translation the application uses. [modules](../modules-and-exports/SKILL.md) owns module naming; `client.py` for external calls, `auth.py` for session handling and `source.py` for collection policy are examples, not a required layout.
-
-```text
-An existing collector fits, but the needed fix is unreleased and its package is untyped:
-1. Record why it is suitable, including maintenance and the typing limitation.
-2. Declare its Git dependency at the full commit in pyproject.toml and update uv.lock.
-3. Convert its records and exceptions at the application's typed boundary.
-4. Test conversion and request failures; run strict mypy on the application.
-```
+- The baseline tooling is uv, ruff, mypy and pytest in the `dev` group; [toolchain](../toolchain/SKILL.md) owns how they run.
+- Choose framework and domain libraries (web, HTTP clients, databases, browser automation, data, ML) per project. Make one a standard through a decision recorded with `dev:adopting-conventions`; keep a framework-specific choice with that framework.
+- Search PyPI before writing general-purpose code: a class, decorator, parser, encoder, conversion, retry loop or algorithm another project would need unchanged. Write it yourself only when no package does the job the way the project needs, and say so in the change.
+- Choose the actively maintained candidate, with a recent release and recent commits, and among those the most widely depended on. Name the candidates compared in the change description.
+- Use a maintained package even where a convention hand-writes the code, and propose correcting the convention. In review, flag hand-written general-purpose code a maintained package provides, naming the package.
+- Prefer a typed dependency (`py.typed` or a stub package). Give an untyped one a recorded reason and a narrow typed boundary, keep strict mypy elsewhere, and test its data conversion and relevant failure paths. [code style](../code-style/SKILL.md) owns `Any`, casts and ignores.
+- Consume external code as a managed package dependency: a published release, or a Git source pinned to a full commit for unreleased code. [toolchain](../toolchain/SKILL.md) owns uv, declarations and the lockfile. Fork when upstream changes are needed; copy, nest or submodule a repository only for a concrete reason beyond consuming the package.
+- Keep external data and exceptions behind a narrow application boundary that exposes only the types and errors callers need and translates only what the application uses. [modules and exports](../modules-and-exports/SKILL.md) owns module names.
 
 ## Check
 
-Check that a PyPI survey preceded any general-purpose code, and flag hand-written code that a maintained package provides.
+Check that a PyPI survey preceded any general-purpose code, and flag hand-written code a maintained package provides.
