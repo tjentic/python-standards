@@ -101,8 +101,8 @@ Each finding carries the code of the rule it enforces.
 
 | Code | Rule | Skill |
 | --- | --- | --- |
-| PY000 | A configured exception names an exact authored file, rule and reason and still applies | [Toolchain](plugins/python/skills/conventions/toolchain/SKILL.md) |
-| PY001 | A comprehension has one generator | [Code style](plugins/python/skills/conventions/code-style/SKILL.md) |
+| PY000 | A configured exception names an exact authored file, rule and reason and still applies | [Exceptions](#check-python-standards) |
+| PY001 | A comprehension has one generator and no nested comprehension | [Code style](plugins/python/skills/conventions/code-style/SKILL.md) |
 | PY002 | A package project keeps its code under `src/` | [Project layout](plugins/python/skills/conventions/project-layout/SKILL.md) |
 | PY003 | A package ships `py.typed` | [Project layout](plugins/python/skills/conventions/project-layout/SKILL.md) |
 | PY004 | The distribution name matches the import package | [Project layout](plugins/python/skills/conventions/project-layout/SKILL.md) |
