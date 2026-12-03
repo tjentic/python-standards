@@ -54,3 +54,7 @@ class Host(Enum):
             os.environ.get(self.home_variable) or Path.home() / self.home_directory
         )
 ```
+
+## Check
+
+For a closed set of choices, check that it is an `enum.Enum` or `StrEnum` handled exhaustively with `assert_never`, that serialized values convert only at the boundary, and that per-member data lives on the member.

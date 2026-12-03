@@ -65,3 +65,7 @@ Result: from acme_cli.paths import prepend resolves the delivered package.
 ```
 
 Source: [uv dependency sources](https://docs.astral.sh/uv/concepts/projects/dependencies/#git).
+
+## Check
+
+For a change to the toolchain or `pyproject.toml`, check that uv is the only tool, that all configuration lives in `pyproject.toml`, that `requires-python` and `.python-version` name the same minor, that `uv.lock` is committed and CI installs with `--locked`, and that the full gate passes on Windows and Ubuntu.

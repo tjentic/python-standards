@@ -41,3 +41,7 @@ def test_parse_rejects_empty_input() -> None:
     with pytest.raises(ParseError, match="empty"):
         parse("")
 ```
+
+## Check
+
+For new or changed tests, check that they are plain pytest functions under `tests/` mirroring the module they test, named for the behaviour they prove, isolated with fixtures, `tmp_path` and `monkeypatch`, deterministic, and run strict with warnings as errors.
