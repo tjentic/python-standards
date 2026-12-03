@@ -7,7 +7,7 @@ description: Use when writing or changing a Python import, or a public API that 
 
 [modules](../modules-and-exports/SKILL.md) owns namespace and API design; [libraries](../dependency-selection/SKILL.md) owns dependency selection; [build and tooling](../toolchain/SKILL.md) owns declarations and runtime delivery.
 
-- Use absolute package-qualified imports at the top of the module, grouped into standard library, third-party and first-party and sorted by ruff `I`; no wildcard imports.
+- Use absolute package-qualified imports at the top of the module, grouped into standard library, third-party and first-party and sorted by ruff `I`; import names explicitly.
 - Import from the public API the package exposes: `import package.module` when callers benefit from that module's namespace, or `from package import public_name` for an explicit export. An alias resolves a real name collision or follows an established library convention.
 - Runtime dependencies point towards lower-level responsibilities. Resolve a cycle by moving the shared contract or behaviour to its real owner and updating both callers. An annotation-only dependency may use `TYPE_CHECKING` with postponed annotations.
 - Run `python -m package.module` or an installed entry point when execution requires package context.

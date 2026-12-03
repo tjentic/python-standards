@@ -9,7 +9,7 @@ description: Use when Python code selects an implementation or behavior by a key
 
 - Behaviour chosen by the type of a value uses `functools.singledispatch` (or `singledispatchmethod`).
 - Behaviour that differs per member of a closed key lives in one module (or function) per member with identical function names, typed by a `Protocol`.
-- A dispatch table, `Mapping[Key, Protocol]`, selects the implementation once at the entry point. Code below it receives the selected implementation and never compares the key again; the implementations are not wrapped in a container object.
+- A dispatch table, `Mapping[Key, Protocol]`, selects the implementation once at the entry point. Code below it receives the selected implementation and compares the key no further; the table holds the implementations themselves.
 
 ```python
 from collections.abc import Mapping

@@ -5,7 +5,7 @@ description: Use when quoting Python source in a review, explanation or other wr
 
 # Python code excerpts
 
-Quote each file in its own top-level `python` block, never indented inside a list item, under a `path:line` line. Copy the code verbatim and replace imports, logging setup, argument parsing and other lines the point does not need with `...`.
+Quote each file in its own top-level `python` block, outside any list item, under a `path:line` line. Copy the code verbatim and replace imports, logging setup, argument parsing and other lines the point does not need with `...`.
 
 `src/billing/invoice.py:42`
 

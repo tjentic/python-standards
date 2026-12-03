@@ -8,7 +8,7 @@ description: Use when dividing Python code into modules and packages, naming the
 [project structure](../project-layout/SKILL.md) owns distribution roots and source/test folders; [build and tooling](../toolchain/SKILL.md) owns building and delivering packages.
 
 - A module is a Python file; a package groups modules under a qualified name; a distribution is the installable artifact and can contain a package hierarchy. Adding a module needs no new distribution.
-- Name a module for its responsibility (not `utils`, `helpers`, `common` or `misc`). Group related modules into a capability subpackage when the subject needs several modules or its own public API; keep cohesive code together rather than one file per function or class.
+- Name a module for its responsibility (`retry`, `paths`; a bucket name such as `utils`, `helpers`, `common` or `misc` says nothing). Group related modules into a capability subpackage when the subject needs several modules or its own public API; keep cohesive code together rather than one file per function or class.
 - Regular packages contain `__init__.py`, empty or explicitly re-exporting the package's public names and listing them in `__all__`. It runs no setup and does not collect every descendant's symbols.
 - Public names are the supported consumer API. Internal names and modules take a leading underscore.
 - Importing a module defines functions, types and constants without I/O, network access, environment reads into globals or logging configuration. Entry points obtain process state and pass values into the implementation.

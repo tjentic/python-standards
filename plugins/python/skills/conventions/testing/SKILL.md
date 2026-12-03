@@ -10,7 +10,7 @@ description: Use when writing or reviewing Python tests, fixtures, test layout o
 - A test is named `test_<unit>_<behaviour>` for what it proves, such as `test_parse_rejects_empty_input`.
 - Shared setup is a fixture in the nearest `conftest.py`, function-scoped unless a wider scope is measurably needed. Use `tmp_path` for files and `monkeypatch` for environment and attributes.
 - One behaviour over several inputs is one `@pytest.mark.parametrize` test. An expected exception is `pytest.raises(XError, match=...)`.
-- Tests are deterministic and independent: no network, no reliance on order, and time or randomness passed in.
+- Tests are deterministic and independent: offline, in any order, with time or randomness passed in.
 - Prefer real objects and small in-memory fakes; `unittest.mock` patches only an external boundary that cannot be passed in.
 - pytest runs strict (`strict = true`) and turns warnings into errors.
 - Test code is formatted, linted and type-checked like production code; [build and tooling](../toolchain/SKILL.md)'s gate covers `tests/`.
