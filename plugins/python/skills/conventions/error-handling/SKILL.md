@@ -36,3 +36,7 @@ try:
 except ValueError as error:
     raise InputError("invalid input") from error
 ```
+
+## Check
+
+For each raise and handler, check that it catches the narrowest exception it can handle, translates with `from` or re-raises, keeps the `try` body to the statement that can raise, raises the package's own `...Error` types rooted at one base, and cleans up with `with` or `finally`.

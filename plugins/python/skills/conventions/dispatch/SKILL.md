@@ -49,3 +49,7 @@ PLUGINS: Mapping[Host, Plugins] = {
 def main(host: Host, project: Path) -> int:
     return len(PLUGINS[host].refresh(project))
 ```
+
+## Check
+
+For code that chooses behaviour by a key or type, check that type-based choice uses `functools.singledispatch`, that each member of a closed key has its own module or function behind one `Protocol`, and that one dispatch table selects the implementation once at the entry point.

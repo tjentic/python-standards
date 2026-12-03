@@ -73,3 +73,7 @@ configuration and delivery. Shared namespaces are not required merely to add nes
 References: [Python modules and packages](https://docs.python.org/3/tutorial/modules.html),
 [PEP 8 interfaces](https://peps.python.org/pep-0008/#public-and-internal-interfaces),
 [namespace packages](https://packaging.python.org/en/latest/guides/packaging-namespace-packages/).
+
+## Check
+
+For a new or moved module, check that it is named for its responsibility, that `__init__.py` is empty or re-exports the public names listed in `__all__`, that internal names start with an underscore, that importing it does no I/O, and that a namespace package appears only where separate distributions share it.
