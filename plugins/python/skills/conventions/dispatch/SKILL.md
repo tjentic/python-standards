@@ -5,26 +5,11 @@ description: Use when Python code selects an implementation or behavior by a key
 
 # Python dispatch
 
-Owns how behaviour is chosen by a key. Defining the key itself
-belongs to [enums](../enums/SKILL.md).
+[enums](../enums/SKILL.md) owns defining the key.
 
-## Baseline
-
-- Behaviour chosen by the type of a value uses `functools.singledispatch` (or `singledispatchmethod`), not an
-  `isinstance` chain. Source: functools docs. [ecosystem]
-
-## House
-
-- Behaviour that differs per member of a closed key lives in one module (or function) per member with
-  identical function names, typed by a `Protocol`. [house]
-- A dispatch table, `Mapping[Key, Protocol]`, selects the implementation once at the entry point. Code below it
-  receives the selected implementation and never compares the key again. Never wrap the implementations in a
-  container object. [house]
-
-One decision point means a fix to one variant cannot silently skip another, and mypy checks every
-implementation against the protocol. Tommy adopted this on 26 October 2026 while separating the
-Claude Code and Codex integrations. [PEP 544 protocols](https://peps.python.org/pep-0544/),
-[functools.singledispatch](https://docs.python.org/3/library/functools.html#functools.singledispatch).
+- Behaviour chosen by the type of a value uses `functools.singledispatch` (or `singledispatchmethod`).
+- Behaviour that differs per member of a closed key lives in one module (or function) per member with identical function names, typed by a `Protocol`.
+- A dispatch table, `Mapping[Key, Protocol]`, selects the implementation once at the entry point. Code below it receives the selected implementation and never compares the key again; the implementations are not wrapped in a container object.
 
 ```python
 from collections.abc import Mapping
@@ -49,3 +34,7 @@ PLUGINS: Mapping[Host, Plugins] = {
 def main(host: Host, project: Path) -> int:
     return len(PLUGINS[host].refresh(project))
 ```
+
+## Check
+
+Check that the key is compared once, at the entry point, and that every implementation matches the protocol.
