@@ -5,6 +5,8 @@ description: Use when creating or changing a Python project's folders, distribut
 
 # Python project layout
 
+Owns project and distribution folders and executable entry points.
+
 [modules](../modules-and-exports/SKILL.md) owns code namespaces, module boundaries and exports; [imports](../imports/SKILL.md) owns consumption. Framework-specific layouts belong to their own projects.
 
 - Importable code lives under `src/<import_name>/`.

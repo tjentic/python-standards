@@ -5,6 +5,8 @@ description: Use when writing or reviewing the design of a Python change, to che
 
 # Python design checklist
 
+Owns what a design for Python code must decide.
+
 `design:levels` says which work needs a design, and `design:approach` says what every design contains and how much of this list a design at each level answers. Answer each decision below in the design, never in the requirements, or say why it does not apply. Each answer follows the linked convention.
 
 ## Structure

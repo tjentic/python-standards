@@ -5,6 +5,8 @@ description: Use when defining or handling a closed set of choices in Python, or
 
 # Python enums
 
+Owns how a closed set of choices is defined and handled.
+
 [dispatch](../dispatch/SKILL.md) owns choosing behaviour per member.
 
 - A closed set of choices is an `enum.Enum` (`StrEnum` when the value must be a string). Code that handles every member ends in `assert_never`.

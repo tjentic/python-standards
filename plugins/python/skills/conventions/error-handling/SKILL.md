@@ -5,6 +5,8 @@ description: Use when defining, raising, catching or propagating Python exceptio
 
 # Python error handling
 
+Owns exception types, raising, catching, propagation and cleanup.
+
 - Catch the narrowest exception the handler can deal with (name the type), and handle every caught exception. `except Exception` appears only at an entry point or a boundary that reports and carries on.
 - Translate an exception with `raise NewError(...) from error`, or rethrow with a bare `raise`.
 - A `try` body holds only the statement that can raise; the success path goes in `else`.

@@ -5,6 +5,8 @@ description: Use when writing or reviewing Python tests, fixtures, test layout o
 
 # Python testing
 
+Owns test layout, naming, fixtures, isolation and the pytest configuration.
+
 - pytest runs every test. Tests are plain functions with bare `assert`.
 - Tests live in the top-level `tests/`, outside the package, with no `__init__.py`, under `--import-mode=importlib`. A test module mirrors the module it tests: `src/pkg/parsing.py` is tested by `tests/test_parsing.py`. In a script repository ([project structure](../project-layout/SKILL.md)), tests stay in the test directories its layout already uses.
 - A test is named `test_<unit>_<behaviour>` for what it proves, such as `test_parse_rejects_empty_input`.

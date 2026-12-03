@@ -5,6 +5,8 @@ description: Use when modelling Python records, values, invariants or shared beh
 
 # Python domain design
 
+Owns how records, values, invariants and shared behaviour are modelled.
+
 [enums](../enums/SKILL.md) owns closed choices. No convention is recorded for entities, aggregates, layers or persistence mapping.
 
 - Data with named fields that crosses a function boundary is a class, normally a `@dataclass`. A `dict` is for genuinely keyed data.
