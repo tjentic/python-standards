@@ -1,6 +1,6 @@
 ---
 name: dispatch
-description: Use when Python code selects an implementation or behavior by a key, member or type.
+description: Use when writing Python that picks behaviour by a key, enum member or type, such as an if/elif or match chain, a dict of handlers or a registry.
 ---
 
 # Python dispatch

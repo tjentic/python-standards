@@ -1,6 +1,6 @@
 ---
 name: domain-design
-description: Use when modelling Python records, values, invariants or shared behavior, or deciding which type owns a rule.
+description: Use when writing, changing or reviewing any Python class, dataclass, function or method, including small helpers, to decide which type owns a rule and how values are modelled.
 ---
 
 # Python domain design

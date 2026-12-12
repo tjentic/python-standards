@@ -1,6 +1,6 @@
 ---
 name: naming
-description: Use when naming or renaming a Python module, class, function, method, variable or constant.
+description: Use when naming or renaming any Python module, class, function, method, variable or constant, including while writing new code.
 ---
 
 # Python naming

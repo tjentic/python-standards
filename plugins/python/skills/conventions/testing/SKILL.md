@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Use when writing or reviewing Python tests, fixtures, test layout or the pytest configuration.
+description: "Use when writing, changing or reviewing Python tests: test_*.py files, pytest fixtures, conftest.py, test layout or the pytest configuration."
 ---
 
 # Python testing

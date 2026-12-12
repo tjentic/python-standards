@@ -1,6 +1,6 @@
 ---
 name: design-checklist
-description: Use when writing or reviewing the design of a Python change, to check that it decides the distribution, modules, types, protocols, exceptions, dependencies and tests before any code.
+description: Use when writing or reviewing the design of a Python change, before its code, to check that it decides distributions, modules, types, protocols, exceptions, dependencies and tests.
 ---
 
 # Python design checklist
