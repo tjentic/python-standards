@@ -1,6 +1,6 @@
 ---
 name: project-layout
-description: Use when creating or changing a Python project's folders, src layout, distributions, uv workspace members or console-script entry points.
+description: Use when creating or changing a Python project's folders, src layout, distributions, uv workspace members, executable entry points such as __main__.py, or standalone scripts.
 ---
 
 # Python project layout

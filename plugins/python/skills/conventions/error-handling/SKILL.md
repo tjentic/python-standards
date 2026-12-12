@@ -1,6 +1,6 @@
 ---
 name: error-handling
-description: Use when writing or reviewing Python that raises, catches or defines an exception, or cleans up after a failure with try/finally or with.
+description: Use when writing or reviewing Python that raises, catches, propagates or defines an exception, or cleans up after a failure.
 ---
 
 # Python error handling

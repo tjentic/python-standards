@@ -1,6 +1,6 @@
 ---
 name: dependency-selection
-description: Use when adding a package to pyproject.toml, writing general-purpose Python such as parsing, retries or HTTP calls, or using what an installed library already provides.
+description: Use when choosing whether to add a library and which one, adding a package or consuming external code, or before writing or while reviewing general-purpose Python, such as parsing, retries or HTTP calls.
 ---
 
 # Python dependency selection

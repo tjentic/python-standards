@@ -1,6 +1,6 @@
 ---
 name: domain-design
-description: Use when writing, changing or reviewing any Python class, dataclass, function or method, including small helpers, to decide which type owns a rule and how values are modelled.
+description: Use when writing, changing or reviewing any Python class, dataclass, function or method, including small helpers, or deciding how to model a value or which type owns a rule.
 ---
 
 # Python domain design

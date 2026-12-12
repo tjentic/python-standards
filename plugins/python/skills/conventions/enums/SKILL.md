@@ -1,6 +1,6 @@
 ---
 name: enums
-description: Use when defining or using a Python Enum or Literal, or handling a closed set of choices and the data each member carries.
+description: Use when defining, using or reviewing a Python Enum or Literal, or handling a closed set of choices and the data each member carries.
 ---
 
 # Python enums
