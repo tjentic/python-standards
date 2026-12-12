@@ -1,6 +1,6 @@
 ---
 name: imports
-description: Use when writing or changing a Python import, or a public API that callers import.
+description: Use when adding, changing or reviewing a Python import, an __init__.py re-export or __all__, or a public API that callers import.
 ---
 
 # Python imports

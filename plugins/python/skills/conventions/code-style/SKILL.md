@@ -1,6 +1,6 @@
 ---
 name: code-style
-description: Use when writing or reviewing Python syntax, idioms, type annotations, formatting or lint suppressions.
+description: "Use when writing, editing or reviewing any Python code: syntax, idioms, type annotations, formatting, or noqa and type: ignore suppressions."
 ---
 
 # Python code style

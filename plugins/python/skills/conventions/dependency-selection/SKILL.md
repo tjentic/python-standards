@@ -1,6 +1,6 @@
 ---
 name: dependency-selection
-description: Use before writing general-purpose Python code, when deciding whether to add a library and which one, and when consuming a dependency.
+description: Use when choosing whether to add a library and which one, adding a package or consuming external code, or before writing or while reviewing general-purpose Python, such as parsing, retries or HTTP calls.
 ---
 
 # Python dependency selection

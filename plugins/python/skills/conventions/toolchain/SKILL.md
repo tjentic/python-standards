@@ -1,6 +1,6 @@
 ---
 name: toolchain
-description: Use when choosing Python versions, editing pyproject.toml metadata or dependency declarations, or configuring Ruff, mypy, pytest, uv or CI checks.
+description: Use when editing or reviewing pyproject.toml metadata or dependencies, choosing Python versions, or configuring Ruff, mypy, pytest, uv or Python CI.
 ---
 
 # Python toolchain

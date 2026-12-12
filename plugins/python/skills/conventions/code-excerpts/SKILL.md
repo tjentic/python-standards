@@ -1,6 +1,6 @@
 ---
 name: code-excerpts
-description: Use when quoting Python source in a review, explanation or other written answer.
+description: Use when quoting Python code in a review, explanation, chat reply or other written answer.
 ---
 
 # Python code excerpts
