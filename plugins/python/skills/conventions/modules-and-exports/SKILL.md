@@ -1,6 +1,6 @@
 ---
 name: modules-and-exports
-description: Use when creating, splitting, moving or renaming a Python module or package, editing its module-level code or __init__.py, or choosing what it exposes.
+description: Use when deciding how Python code divides into modules and packages, creating, splitting, moving, renaming or reviewing one, editing its module-level code or __init__.py, or choosing what it exposes.
 ---
 
 # Python modules and exports
