@@ -23,7 +23,7 @@ Owns the toolchain, the Python version policy, `pyproject.toml` metadata, depend
   uv run pytest
   ```
 
-- Use the [project template](https://github.com/tjentic/python-standards/blob/main/src/python_standards/templates/pyproject.toml.in)'s Ruff, mypy and pytest configuration exactly: strict mypy with `warn_unreachable`, `ignore-without-code` and `exhaustive-match` over source and tests, and pytest as [testing](../testing/SKILL.md) configures it.
+- Use the [project template](https://github.com/tommystandards/python-standards/blob/main/src/python_standards/templates/pyproject.toml.in)'s Ruff, mypy and pytest configuration exactly: strict mypy with `warn_unreachable`, `ignore-without-code` and `exhaustive-match` over source and tests, and pytest as [testing](../testing/SKILL.md) configures it.
 - Start a new project with `new-python-project`.
 - In a script repository ([project layout](../project-layout/SKILL.md)), point mypy `files` and pytest `testpaths` at the authored script and test directories and exclude generated copies from the gate. Shipped scripts keep the 3.12 floor: a `sys.version_info` guard checks `(3, 12)`, and documentation naming a minimum names 3.12.
 - Declare a repository-owned library's ([project layout](../project-layout/SKILL.md)) build metadata and runtime dependencies in its member `pyproject.toml`, sharing the workspace's root `uv.lock`. Other repositories declare it as an ordinary package dependency in their own project and lockfile, sourced per [dependency selection](../dependency-selection/SKILL.md). Give a Git dependency on a nested package its `subdirectory`.
