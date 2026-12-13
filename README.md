@@ -29,30 +29,30 @@ Enable the `python` plugin for the project. Both clients list each convention by
 
 This repository and projects created by `new-python-project` select
 `python@tjentic` in the native project settings. Every tjentic plugin comes
-from one marketplace, `tjentic/marketplace`, at the commit it pins. This
+from one marketplace, `tommystandards/marketplace`, at the commit it pins. This
 repository publishes no marketplace of its own. For an existing project,
-run `repo-standards apply .` from [plugin-template](https://github.com/tjentic/plugin-template#set-up-a-repository)
+run `repo-standards apply .` from [plugin-template](https://github.com/tommystandards/plugin-template#set-up-a-repository)
 to merge the plugin and marketplace entries into the corresponding files.
 [Claude project settings](.claude/settings.json) · [Codex project settings](.codex/config.toml)
 
 - **Claude Code.** Open the trusted checkout and accept the project plugin
-  installation prompt. For manual setup, run `claude plugin marketplace add tjentic/marketplace`,
+  installation prompt. For manual setup, run `claude plugin marketplace add tommystandards/marketplace`,
   then `claude plugin install python@tjentic --scope project` in the checkout.
 - **Codex.** Open a session in the trusted checkout. Codex reads the project's
   marketplace and plugin declarations and fetches the package. Start a fresh
   session. Project adoption works with an empty user plugin list. If you
   previously installed Python for your whole account, set `enabled = false`
   under `[plugins."python@tjentic"]` in the user config for project-only use.
-  For a manual install, run `codex plugin marketplace add tjentic/marketplace`
+  For a manual install, run `codex plugin marketplace add tommystandards/marketplace`
   then `codex plugin add python@tjentic`.
 
 New plugins are registered in
-[`plugins.toml`](https://github.com/tjentic/marketplace/blob/main/plugins.toml)
-in `tjentic/marketplace`.
+[`plugins.toml`](https://github.com/tommystandards/marketplace/blob/main/plugins.toml)
+in `tommystandards/marketplace`.
 
-Use the convention skill for the subject at hand, such as `python:imports`. For a PR or working change, use [the shared `dev:review` skill](https://github.com/tjentic/dev-standards) to review the whole change against its adopted standards. Teams that select individual convention files for checked-in project instructions can pin each skill's `SKILL.md` path instead.
+Use the convention skill for the subject at hand, such as `python:imports`. For a PR or working change, use [the shared `dev:review` skill](https://github.com/tommystandards/dev-standards) to review the whole change against its adopted standards. Teams that select individual convention files for checked-in project instructions can pin each skill's `SKILL.md` path instead.
 
-When upgrading from the old per-repository marketplace (`python@tjentic-python`), run `repo-standards apply .` to replace it with `python@tjentic`, then reinstall from `tjentic/marketplace`.
+When upgrading from the old per-repository marketplace (`python@tjentic-python`), run `repo-standards apply .` to replace it with `python@tjentic`, then reinstall from `tommystandards/marketplace`.
 
 The marketplace pins the commit each client installs, and a merge to `main` here moves that pin. Give the plugin a version and a Git tag when making a release. The Python distribution uses a fixed development version for building the terminal tools.
 
@@ -133,13 +133,13 @@ uv sync
 
 The command creates a new directory. An existing destination with the requested project name causes creation to stop. The new package includes a typed `src/` tree, a pytest import check, a CI workflow, and project instructions in `AGENTS.md`, which a regular `CLAUDE.md` imports with `@AGENTS.md`. Commit the generated lockfile with the project. [Project layout](plugins/python/skills/conventions/project-layout/SKILL.md) · [Toolchain](plugins/python/skills/conventions/toolchain/SKILL.md)
 
-The scaffold declares the Python contributor plugin in both native project plugin sections. The generator reads the plugin list in the [tjentic marketplace](https://github.com/tjentic/marketplace) to select contributor plugins (`<name>@tjentic`) from the planned files, and installs its pinned repository standards workflow. It needs network access to fetch that list. CI checks selections again as the repository changes. [Repository setup](https://github.com/tjentic/plugin-template#set-up-a-repository)
+The scaffold declares the Python contributor plugin in both native project plugin sections. The generator reads the plugin list in the [tjentic marketplace](https://github.com/tommystandards/marketplace) to select contributor plugins (`<name>@tjentic`) from the planned files, and installs its pinned repository standards workflow. It needs network access to fetch that list. CI checks selections again as the repository changes. [Repository setup](https://github.com/tommystandards/plugin-template#set-up-a-repository)
 
 Repeat `--select PLUGIN` to add a plugin that no planned file selects, using its plain name from the marketplace, such as `--select learning`.
 
 ## Contributing and learning
 
-To propose or change a shared convention, use the `dev:adopting-conventions` skill from [dev-standards](https://github.com/tjentic/dev-standards). Record an accepted rule in the convention skill that owns the subject. For a sequence of Python topics and practical examples, follow the [learning path](standards/guide/learning-path.md).
+To propose or change a shared convention, use the `dev:adopting-conventions` skill from [dev-standards](https://github.com/tommystandards/dev-standards). Record an accepted rule in the convention skill that owns the subject. For a sequence of Python topics and practical examples, follow the [learning path](standards/guide/learning-path.md).
 
 ## Development checks
 

@@ -4,7 +4,7 @@ version = "0.0.0.dev0"
 description = "Python engineering standards, source checks and a project scaffolder"
 requires-python = ">=3.15"
 readme = "README.md"
-dependencies = ["tjentic-plugin-template @ git+https://github.com/tjentic/plugin-template.git@ed94151906bfeb98a80dbb0bf951648f3c3800f2"]
+dependencies = ["tjentic-plugin-template @ git+https://github.com/tommystandards/plugin-template.git@e66988d419112eba6a657a8f7434f9cbddcb0dbe"]
 
 [project.scripts]
 check-python-standards = "python_standards.checker:main"

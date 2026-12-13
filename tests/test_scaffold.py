@@ -56,14 +56,14 @@ def test_scaffold_generates_installable_project(tmp_path: Path) -> None:
     claude = json.loads((project / ".claude/settings.json").read_text(encoding="utf-8"))
     assert claude["enabledPlugins"] == {plugin: True}
     assert claude["extraKnownMarketplaces"] == {
-        "tjentic": {"source": {"source": "github", "repo": "tjentic/marketplace"}}
+        "tjentic": {"source": {"source": "github", "repo": "tommystandards/marketplace"}}
     }
     codex = tomllib.loads((project / ".codex/config.toml").read_text(encoding="utf-8"))
     assert codex["plugins"] == {plugin: {"enabled": True}}
     assert codex["marketplaces"] == {
         "tjentic": {
             "source_type": "git",
-            "source": "https://github.com/tjentic/marketplace.git",
+            "source": "https://github.com/tommystandards/marketplace.git",
         }
     }
     assert metadata["project"] == {
