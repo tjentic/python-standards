@@ -54,6 +54,8 @@ Use the convention skill for the subject at hand, such as `python:imports`. For 
 
 When upgrading from the old per-repository marketplace (`python@tjentic-python`), run `repo-standards apply .` to replace it with `python@tjentic`, then reinstall from `tommystandards/marketplace`.
 
+A project or client set up before 13 Dec 2026 names `tjentic/marketplace`. GitHub redirects that address to `tommystandards/marketplace`, so it keeps working, and `repo-standards apply .` rewrites a project's settings to the new address.
+
 The marketplace pins the commit each client installs, and a merge to `main` here moves that pin. Give the plugin a version and a Git tag when making a release. The Python distribution uses a fixed development version for building the terminal tools.
 
 ## Terminal tools
